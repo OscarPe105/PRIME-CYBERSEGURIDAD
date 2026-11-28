@@ -5,7 +5,7 @@ Defensa: **5 de diciembre de 2026**. Punto de partida confirmado por el estudian
 ## Documentos entregados
 
 1. **01_Diagnostico_PRIME.md**: 26 observaciones con referencias al PDF y al documento de requisitos. Incluye inconsistencias del algoritmo, resultados sin respaldo, CTI inaplicable, laboratorio y presupuesto.
-2. **02_Plan_35_evidencias.md**: las 35 evidencias del Word, con acciones, dependencias, responsables propuestos, criterios de aceptación y fechas hasta el 30 de noviembre. Es planificación; no una declaración de cumplimiento.
+2. **02_Plan_35_evidencias.md**: las 35 evidencias del Word, con acciones, dependencias, responsables propuestos, criterios de aceptación y fechas hasta el 5 de diciembre. Es planificación; no una declaración de cumplimiento.
 3. **03_Textos_academicos_corregidos.md**: textos de sustitución y ampliación para objetivos, problema, metodología, diseño, validación y conclusiones de diseño. Deben integrarse y ajustar referencias/índices en el documento original. No se ha entregado un PDF o DOCX final maquetado.
 4. **04_Especificacion_y_validacion_MVP.md**: requisitos, arquitectura, datos, permisos y protocolo de pruebas.
 

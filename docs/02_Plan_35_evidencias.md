@@ -18,9 +18,9 @@ P0: coherencia y validez de algoritmo/dataset, autenticación y autorización, i
 | S5 | 2–8 noviembre | Laboratorio E20–E29 con controles, compatibilidad, reversión y respaldos. |
 | S6 | 9–15 noviembre | Rendimiento, SAST/DAST, despliegue limpio, MySQL, versiones, SBOM y arquitectura real. |
 | S7 | 16–22 noviembre | Resultados y conclusiones corregidos; trazabilidad E34 y paquete bruto E35; anexos completos. |
-| S8 | 23–29 noviembre | Versión congelada, ensayo de defensa, demostración en vivo y alternativa offline documentada. |
-| Reserva | 30 noviembre | Restauración de ensayo, revisión de enlaces y últimos errores sin ampliar alcance. |
-| Defensa | 1 diciembre | Mostrar solo funcionalidades y conclusiones sustentadas por la versión validada. |
+| S8 | 1–4 diciembre | Versión congelada, ensayo de defensa, demostración en vivo y alternativa offline documentada. |
+| Reserva | 4 diciembre | Restauración de ensayo, revisión de enlaces y últimos errores sin ampliar alcance. |
+| Defensa | 5 diciembre | Mostrar solo funcionalidades y conclusiones sustentadas por la versión validada. |
 
 Es un cronograma propuesto de ocho semanas, sujeto a disponibilidad del equipo y del laboratorio. A más tardar el 11 de octubre debe confirmarse que hay hipervisor, imágenes de laboratorio con licencia apropiada, AD, firewall, RAM y evaluador independiente. Si una prueba no es viable, registrar la limitación y acordar con el orientador una alternativa equivalente; no sustituirla por resultados ficticios ni omitirla silenciosamente.
 
@@ -532,7 +532,7 @@ Para E34 usar columnas Objetivo → Requisito → Componente → Prueba → Evid
 
 Para el manifiesto E35: archivo, E-ID, prueba, fecha, versión, origen, tamaño, SHA256, responsable y clasificación real/mock/sintética. Guardar capturas originales, salidas de consola y reportes; cualquier imagen editada para presentación debe conservar su original.
 
-## Criterios de cierre para el 22 de noviembre
+## Criterios de cierre para el 30 de noviembre
 
 1. Las 35 solicitudes tienen entrega aceptable o una limitación explícita acordada con el orientador; las no ejecutadas no se cuentan como aprobadas.
 2. No hay diferencias sin explicar entre documento, fórmula, código, dataset y resultados.
