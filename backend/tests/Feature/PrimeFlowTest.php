@@ -251,6 +251,48 @@ final class PrimeFlowTest extends TestCase
         $this->postJson('/api/findings/1/review')->assertForbidden();
     }
 
+    public function test_auditor_cannot_create_or_approve_treatment_and_state_is_unchanged(): void
+    {
+        Storage::fake('local');
+        // Preparación: A propuesto y con evidencia (una revisión válida si la hiciera un administrador); B abierto.
+        $this->asRole('analista');
+        $this->import($this->csv('T01', 'HOST-A'))->assertOk();
+        $this->import($this->csv('T02', 'HOST-B'))->assertOk();
+        $a = DB::table('findings')->where('reference', 'T01')->value('id');
+        $b = DB::table('findings')->where('reference', 'T02')->value('id');
+        $this->postJson("/api/findings/$a/propose", ['treatment' => 'Control sintético para A.'])->assertOk();
+        $this->postJson("/api/findings/$a/evidence", ['file' => UploadedFile::fake()->createWithContent('evidencia.txt', 'Evidencia sintética.')])->assertOk();
+        $evidence = DB::table('evidence_files')->count();
+        $audit = DB::table('audit_events')->count();
+
+        // El auditor (MFA verificado, cuerpos válidos) recibe 403 en cada operación de escritura.
+        $this->asRole('auditor');
+        $this->postJson("/api/findings/$b/propose", ['treatment' => 'Intento del auditor: crear tratamiento.'])->assertForbidden();
+        $this->postJson("/api/findings/$b/evidence", ['file' => UploadedFile::fake()->createWithContent('intento.txt', 'Intento del auditor.')])->assertForbidden();
+        $this->postJson("/api/findings/$a/review", ['note' => 'Intento del auditor: aprobar tratamiento.'])->assertForbidden();
+        $this->postJson("/api/findings/$a/cti")->assertForbidden();
+        $this->postJson('/api/queue/clear')->assertForbidden();
+        $this->import($this->csv('T03', 'HOST-C'))->assertForbidden();
+
+        // Nada cambió: estados, evidencias, auditoría y hallazgos.
+        $this->assertDatabaseHas('findings', ['id' => $a, 'status' => 'propuesto']);
+        $this->assertDatabaseHas('findings', ['id' => $b, 'status' => 'abierto']);
+        $this->assertDatabaseMissing('findings', ['reference' => 'T03']);
+        $this->assertSame($evidence, DB::table('evidence_files')->count());
+        $this->assertSame($audit, DB::table('audit_events')->count());
+
+        // Control positivo: un administrador sí puede aprobar A, así que el 403 anterior se debe al rol.
+        $this->asRole('administrador');
+        $this->postJson("/api/findings/$a/review", ['note' => 'Revisión del administrador con evidencia.'])->assertOk();
+        $this->assertDatabaseHas('findings', ['id' => $a, 'status' => 'mitigado']);
+    }
+
+    public function test_unauthenticated_cannot_create_or_approve_treatment(): void
+    {
+        $this->postJson('/api/findings/1/propose', ['treatment' => 'Sin sesión.'])->assertUnauthorized();
+        $this->postJson('/api/findings/1/review', ['note' => 'Sin sesión, nota larga.'])->assertUnauthorized();
+    }
+
     public function test_session_shape_and_logout_invalidate_access(): void
     {
         $user = $this->asRole();
