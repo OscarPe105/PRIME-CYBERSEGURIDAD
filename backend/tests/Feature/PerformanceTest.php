@@ -17,7 +17,8 @@ use Tests\TestCase;
 /**
  * Evidencias E14 y E15: tiempos de importación y consulta con 25, 100 y 500 filas.
  * Usa la BD de ensayo en memoria (phpunit.xml) y datos sintéticos; sin red.
- * Escribe los tiempos en evidencias-iniciales/nuevas/E14_E15_rendimiento.json.
+ * Solo escribe los tiempos en evidencias-iniciales/nuevas/E14_E15_rendimiento.json si
+ * se ejecuta con PRIME_WRITE_EVIDENCE=1; por defecto no modifica la evidencia versionada.
  */
 final class PerformanceTest extends TestCase
 {
@@ -60,9 +61,12 @@ final class PerformanceTest extends TestCase
             $this->assertDatabaseCount('findings', $n);
             $results[] = ['rows' => $n, 'import_ms' => round($import, 1), 'list_ms' => round($list, 1)];
         }
-        $dir = base_path('../evidencias-iniciales/nuevas');
-        is_dir($dir) || mkdir($dir, 0775, true);
-        file_put_contents($dir.'/E14_E15_rendimiento.json', json_encode(['date' => date('c'), 'php' => PHP_VERSION, 'db' => 'sqlite :memory:', 'results' => $results], JSON_PRETTY_PRINT));
+        // La evidencia versionada solo se regenera de forma explícita (PRIME_WRITE_EVIDENCE=1).
+        if (getenv('PRIME_WRITE_EVIDENCE') === '1') {
+            $dir = base_path('../evidencias-iniciales/nuevas');
+            is_dir($dir) || mkdir($dir, 0775, true);
+            file_put_contents($dir.'/E14_E15_rendimiento.json', json_encode(['date' => date('c'), 'php' => PHP_VERSION, 'db' => 'sqlite :memory:', 'results' => $results], JSON_PRETTY_PRINT));
+        }
         $this->assertCount(3, $results);
     }
 }
