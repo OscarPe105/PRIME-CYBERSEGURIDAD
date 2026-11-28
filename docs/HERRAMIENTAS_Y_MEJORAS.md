@@ -1,6 +1,6 @@
 # PRIME: herramientas, trabajo realizado y mejoras
 
-PRIME es un MVP académico de triaje de vulnerabilidades con política experimental `PRIME-1.0`. Los 25 casos de demostración son sintéticos. Defensa prevista: 1 de diciembre de 2026.
+PRIME es un MVP académico de triaje de vulnerabilidades con política experimental `PRIME-1.0`. Los 25 casos de demostración son sintéticos. Defensa prevista: 5 de diciembre de 2026.
 
 ## 1. Arquitectura general
 

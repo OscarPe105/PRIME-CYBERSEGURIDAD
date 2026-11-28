@@ -1,6 +1,6 @@
 # PRIME: MVP con política de triaje 1.0
 
-Primera implementación realizada a partir de la revisión del proyecto teórico. Defensa prevista para el 1 de diciembre de 2026. La política de triaje es **experimental**, y los 25 casos de demostración son sintéticos. No se presentan como hallazgos de pentesting ni como validación de riesgo.
+Primera implementación realizada a partir de la revisión del proyecto teórico. Defensa prevista para el 5 de diciembre de 2026. La política de triaje es **experimental**, y los 25 casos de demostración son sintéticos. No se presentan como hallazgos de pentesting ni como validación de riesgo.
 
 ## Abrir en este equipo
 

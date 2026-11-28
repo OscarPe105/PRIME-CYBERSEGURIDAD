@@ -1,6 +1,6 @@
 # Plan priorizado de las 35 evidencias de PRIME
 
-Defensa: **1 de diciembre de 2026**. Punto de partida confirmado por el equipo: documento teórico sin implementación base. El prototipo inicial que se desarrolle a partir de esta revisión no convierte en aprobadas las pruebas históricas del PDF.
+Defensa: **5 de diciembre de 2026**. Punto de partida confirmado por el equipo: documento teórico sin implementación base. El prototipo inicial que se desarrolle a partir de esta revisión no convierte en aprobadas las pruebas históricas del PDF.
 
 Este plan conserva la numeración, nombres, contenido requerido y formatos recomendados del archivo Partes a trabajar.docx. Se añaden dependencias, responsables sugeridos y criterios de aceptación. Una evidencia se acepta cuando su contenido es verificable y corresponde a la versión probada; no basta con crear el archivo o incluir una captura.
 

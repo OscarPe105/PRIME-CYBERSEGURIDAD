@@ -1,6 +1,6 @@
 # PRIME: entrega inicial y estado verificable
 
-Defensa: **1 de diciembre de 2026**. Punto de partida confirmado por el estudiante: documentación teórica, sin implementación previa. Esta entrega introduce una primera implementación local; no acredita la ejecución previa descrita en el PDF.
+Defensa: **5 de diciembre de 2026**. Punto de partida confirmado por el estudiante: documentación teórica, sin implementación previa. Esta entrega introduce una primera implementación local; no acredita la ejecución previa descrita en el PDF.
 
 ## Documentos entregados
 

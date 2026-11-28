@@ -1,6 +1,6 @@
 # Especificación y criterios de validación del MVP PRIME
 
-Defensa prevista para el 1 de diciembre de 2026. Esta especificación delimita la implementación objetivo y distingue el prototipo inicial de las capacidades pendientes. El estado real de la versión inicial se registra en `prime-mvp/README.md` y sus reportes de prueba. Ningún estado planificado equivale a una prueba aprobada.
+Defensa prevista para el 5 de diciembre de 2026. Esta especificación delimita la implementación objetivo y distingue el prototipo inicial de las capacidades pendientes. El estado real de la versión inicial se registra en `prime-mvp/README.md` y sus reportes de prueba. Ningún estado planificado equivale a una prueba aprobada.
 
 ## Requisitos del producto
 
