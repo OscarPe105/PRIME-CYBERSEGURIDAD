@@ -61,7 +61,7 @@ Hoy la interfaz no permite registrar un hallazgo suelto. Para eso:
 
 ## 3. Paso a paso para implementar lo que pide la tesis
 
-Orden recomendado: de menor a mayor esfuerzo, y cerrando primero lo que más puntúa en la defensa (5 de diciembre; ensayo final del 23 al 29 de noviembre).
+Orden recomendado: de menor a mayor esfuerzo, y cerrando primero lo que más puntúa en la defensa (5 de diciembre; ensayo final del 1 al 4 de diciembre).
 
 1. **Dataset y modelo (E01, E02, E11).** Carga el dataset de la sección 2. Añade a `tests/Unit/PrimeEngineTest.php` los casos H01, H13, H18 y H24, más los límites 3.99/4.0, 6.99/7.0 y 8.99/9.0. Ejecuta `cd backend && php artisan test`.
 2. **RBAC (E06).** Escribe una prueba de feature que recorra cada ruta con los tres roles y compare con la matriz esperada (Analista importa y propone; Administrador revisa; Auditor solo lee y ve auditoría). Guarda el resultado en `evidencias-iniciales/`.

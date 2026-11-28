@@ -76,7 +76,7 @@ El paquete `evidencias-iniciales` contiene el reporte real de PHPUnit y registro
 
 ## Próximo avance hasta la defensa
 
-Completar las 35 evidencias según el plan adjunto. Primero validar vector/puntaje, rúbrica, política y dataset; luego ampliar pruebas MFA/CSV/RBAC, ejecutar MySQL, CTI real, seguridad y backups. En paralelo preparar AD/firewall/legacy y evaluadores. Congelar la versión probada antes del ensayo final del 23 al 29 de noviembre.
+Completar las 35 evidencias según el plan adjunto. Primero validar vector/puntaje, rúbrica, política y dataset; luego ampliar pruebas MFA/CSV/RBAC, ejecutar MySQL, CTI real, seguridad y backups. En paralelo preparar AD/firewall/legacy y evaluadores. Congelar la versión probada antes del ensayo final del 1 al 4 de diciembre.
 
 ## Organización y mantenimiento
 
