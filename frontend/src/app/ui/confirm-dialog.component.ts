@@ -29,7 +29,7 @@ import { HlmButton } from './button';
       <brn-alert-dialog-overlay class="bg-black/50" />
       <ng-template brnAlertDialogContent>
         <div
-          class="grid w-[calc(100vw-2rem)] max-w-lg gap-4 rounded-lg border border-border bg-background p-6 text-foreground shadow-lg"
+          class="dialog-pop grid w-[calc(100vw-2rem)] max-w-lg gap-4 rounded-lg border border-border bg-background p-6 text-foreground shadow-lg"
         >
           <div class="grid gap-2">
             <h2 brnAlertDialogTitle class="text-lg font-semibold leading-none">{{ title }}</h2>

@@ -1,0 +1,72 @@
+/* Movimiento: duraciones centralizadas. Súbelas o bájalas aquí para toda la app. */
+:root {
+  --motion: 450ms;
+  --motion-hover: 300ms;
+  --motion-ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+button,
+a,
+input,
+select,
+textarea,
+.pill,
+.status,
+.table-card tbody td {
+  transition:
+    background-color var(--motion-hover) var(--motion-ease),
+    color var(--motion-hover) var(--motion-ease),
+    border-color var(--motion-hover) var(--motion-ease),
+    box-shadow var(--motion-hover) var(--motion-ease),
+    opacity var(--motion-hover) var(--motion-ease);
+}
+
+/* Menú lateral: contraer / expandir */
+.sidebar {
+  overflow-x: hidden;
+  transition:
+    width var(--motion) var(--motion-ease),
+    padding var(--motion) var(--motion-ease);
+}
+.sidebar button,
+.sidebar a {
+  white-space: nowrap;
+}
+.main {
+  transition: margin-left var(--motion) var(--motion-ease);
+}
+
+/* Panel de detalle y diálogos */
+@keyframes motion-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes motion-slide-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes motion-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+}
+.drawer {
+  animation: motion-slide-in var(--motion) var(--motion-ease);
+}
+.drawer-shade,
+brn-alert-dialog-overlay {
+  animation: motion-fade-in var(--motion) var(--motion-ease);
+}
+.dialog-pop {
+  animation: motion-pop-in var(--motion) var(--motion-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion: 1ms;
+    --motion-hover: 1ms;
+  }
+}

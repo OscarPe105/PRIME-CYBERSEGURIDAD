@@ -46,10 +46,21 @@
           <div class="enrollment">
             <strong>Configura tu segundo factor</strong>
             <p>
-              Añade una cuenta TOTP de 6 dígitos y 30 segundos en tu autenticador. Copia esta clave;
-              se mostrará hasta confirmar el enrolamiento.
+              Escanea este código QR con tu aplicación autenticadora (cuenta TOTP de 6 dígitos y 30
+              segundos). Se mostrará hasta confirmar el enrolamiento.
             </p>
-            <code>{{ mfa.secret }}</code>
+            @if (qr()) {
+              <img
+                [src]="qr()"
+                width="192"
+                height="192"
+                alt="Código QR para configurar el autenticador"
+              />
+            }
+            <details>
+              <summary>¿No puedes escanear? Usa la clave manual</summary>
+              <code>{{ mfa.secret }}</code>
+            </details>
           </div>
         }
         <form (ngSubmit)="submitCode()">

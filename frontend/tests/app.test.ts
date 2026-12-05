@@ -101,13 +101,20 @@ describe('Component integration', () => {
       .dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
     await settle(fixture);
     expect(root.textContent).toContain('Hallazgos y prioridades');
-    expect(root.textContent).toContain('recovery-one');
-    const dismiss = [...root.querySelectorAll('button')].find((button) =>
-      button.textContent?.includes('Ya los guardé'),
-    )!;
-    dismiss.click();
+    expect(root.textContent).not.toContain('recovery-one');
+    const button = (label: string, scope: ParentNode = root) =>
+      [...scope.querySelectorAll('button')].find((b) => b.textContent?.includes(label))!;
+    button('Mostrar códigos').click();
     await settle(fixture);
-    expect(root.querySelector('prime-recovery')).toBeNull();
+    await vi.waitFor(() => expect(document.body.textContent).toContain('¿Mostrar los códigos'));
+    expect(root.textContent).not.toContain('recovery-one');
+    button('Sí, mostrar', document.body).click();
+    await settle(fixture);
+    expect(root.textContent).toContain('recovery-one');
+    button('Ya los guardé').click();
+    await settle(fixture);
+    expect(root.textContent).not.toContain('recovery-one');
+    expect(fixture.componentInstance.recovery).toEqual([]);
   });
 
   it('filters findings, opens the detail and sends a treatment proposal through component outputs', async () => {
@@ -194,5 +201,92 @@ describe('Component integration', () => {
     await settle(fixture);
     expect(fixture.nativeElement.textContent).toContain('csv_imported');
     expect(fixture.nativeElement.textContent).toContain('Registro de actividad');
+  });
+
+  it('shows a QR code for TOTP enrollment next to the manual key', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (path: string) => {
+        if (path === '/api/session') return json({ csrf: 'initial', user: null });
+        if (path === '/api/auth/login')
+          return json({
+            csrf: 'challenge',
+            enrollment: true,
+            secret: 'TEST-SECRET',
+            otpauth: 'otpauth://totp/PRIME:a%40prime.test?secret=TEST-SECRET&issuer=PRIME',
+          });
+        throw new Error(`Unexpected request: ${path}`);
+      }),
+    );
+    const fixture = startApp();
+    await settle(fixture);
+    const root: HTMLElement = fixture.nativeElement;
+    root.querySelector<HTMLInputElement>('input[name="email"]')!.value = user.email;
+    root.querySelector<HTMLInputElement>('input[name="email"]')!.dispatchEvent(new Event('input'));
+    root.querySelector<HTMLInputElement>('input[name="password"]')!.value = 'x';
+    root
+      .querySelector<HTMLInputElement>('input[name="password"]')!
+      .dispatchEvent(new Event('input'));
+    root
+      .querySelector('form')!
+      .dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    await settle(fixture);
+    await vi.waitFor(() => {
+      expect(root.querySelector<HTMLImageElement>('.enrollment img')?.src).toMatch(
+        /^data:image\/png/,
+      );
+    });
+    expect(root.querySelector('.enrollment details')!.textContent).toContain('TEST-SECRET');
+  });
+
+  it('collapses the sidebar to icons, remembers it and expands again', async () => {
+    localStorage.removeItem('prime.sidebar');
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (path: string) => {
+        if (path === '/api/session') return json({ csrf: 'session', user });
+        if (path === '/api/findings') return json({ findings: [], policy: 'test-policy' });
+        throw new Error(`Unexpected request: ${path}`);
+      }),
+    );
+    const fixture = startApp();
+    await settle(fixture);
+    const host: HTMLElement = fixture.nativeElement;
+    const toggle = () => host.querySelector<HTMLButtonElement>('.rail-toggle')!;
+    expect(host.classList.contains('rail')).toBe(false);
+    expect(toggle().getAttribute('aria-label')).toBe('Contraer menú lateral');
+    toggle().click();
+    fixture.detectChanges();
+    expect(host.classList.contains('rail')).toBe(true);
+    expect(toggle().getAttribute('aria-label')).toBe('Expandir menú lateral');
+    expect(localStorage.getItem('prime.sidebar')).toBe('1');
+    toggle().click();
+    fixture.detectChanges();
+    expect(host.classList.contains('rail')).toBe(false);
+    expect(localStorage.getItem('prime.sidebar')).toBe('0');
+  });
+
+  it('asks for confirmation before logging out', async () => {
+    const fetch = vi.fn(async (path: string) => {
+      if (path === '/api/session') return json({ csrf: 'session', user });
+      if (path === '/api/findings') return json({ findings: [], policy: 'test-policy' });
+      if (path === '/api/auth/logout') return json({});
+      throw new Error(`Unexpected request: ${path}`);
+    });
+    vi.stubGlobal('fetch', fetch);
+    const fixture = startApp();
+    await settle(fixture);
+    const root: HTMLElement = fixture.nativeElement;
+    root.querySelector<HTMLButtonElement>('button.logout')!.click();
+    await settle(fixture);
+    await vi.waitFor(() => expect(document.body.textContent).toContain('¿Cerrar sesión?'));
+    expect(fetch.mock.calls.some(([path]) => path === '/api/auth/logout')).toBe(false);
+    const confirm = [...document.body.querySelectorAll('[role="alertdialog"] button')].find((b) =>
+      b.textContent?.includes('Cerrar sesión'),
+    ) as HTMLButtonElement;
+    confirm.click();
+    await settle(fixture);
+    expect(fetch.mock.calls.some(([path]) => path === '/api/auth/logout')).toBe(true);
+    expect(root.textContent).toContain('Bienvenido a PRIME');
   });
 });

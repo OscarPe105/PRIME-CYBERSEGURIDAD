@@ -26,12 +26,13 @@
     </h2>
     <div class="flex flex-wrap items-center gap-2">
       <input
-        class="w-72 max-w-full"
+        class="w-full sm:w-72"
         aria-label="Buscar hallazgo"
         placeholder="Buscar ID, CVE o activo…"
         [ngModel]="filters.query"
         (ngModelChange)="updateFilters({ query: $event })"
       /><select
+        class="w-full sm:w-auto"
         aria-label="Filtrar zona"
         [ngModel]="filters.zone"
         (ngModelChange)="updateFilters({ zone: $event })"
@@ -41,6 +42,7 @@
           <option [value]="z">{{ z }}</option>
         }</select
       ><select
+        class="w-full sm:w-auto"
         aria-label="Filtrar estado"
         [ngModel]="filters.status"
         (ngModelChange)="updateFilters({ status: $event })"
@@ -63,7 +65,7 @@
     </div>
   </div>
   <div class="table-scroll">
-    <table>
+    <table class="table-cards">
       <thead>
         <tr>
           <th>#</th>
@@ -79,23 +81,23 @@
       <tbody>
         @for (f of paged; track f.id; let i = $index) {
           <tr>
-            <td>{{ start + i }}</td>
-            <td>
+            <td data-label="#">{{ start + i }}</td>
+            <td data-label="Hallazgo / CVE">
               <b>{{ f.reference }}</b
               ><small>{{ f.cve || 'Configuración · sin CVE' }}</small>
             </td>
-            <td>
+            <td data-label="Activo y zona">
               {{ f.asset }}<small>{{ f.zone }}</small>
             </td>
-            <td>{{ f.input.cvss }}</td>
-            <td>
+            <td data-label="CVSS">{{ f.input.cvss }}</td>
+            <td data-label="IRC">
               <b>{{ f.calculation.display_score }}</b>
               <small>{{ f.calculation.version }}</small>
               @if (f.calculation.provisional) {
                 <small class="orange">Provisional</small>
               }
             </td>
-            <td>
+            <td data-label="Prioridad">
               <span
                 class="pill"
                 [class.critical]="f.calculation.kev_urgent || f.calculation.severity === 'Crítico'"
@@ -103,10 +105,10 @@
                 >{{ f.calculation.priority }}</span
               >
             </td>
-            <td>
+            <td data-label="Estado">
               <span class="status" [attr.data-status]="f.status">{{ f.status }}</span>
             </td>
-            <td>
+            <td class="cell-action">
               <button class="detail-button" (click)="findingSelected.emit(f)" [disabled]="busy">
                 Ver detalle
               </button>
