@@ -1,4 +1,11 @@
-import { ChangeDetectorRef, Component, HostListener, inject, type OnInit } from '@angular/core';
+import {
+  ChangeDetectorRef,
+  Component,
+  HostListener,
+  inject,
+  type OnDestroy,
+  type OnInit,
+} from '@angular/core';
 import { AccountComponent } from './components/account.component';
 import { SettingsComponent } from './components/settings.component';
 import { HistoryComponent } from './components/history.component';
@@ -40,8 +47,9 @@ import { ctiStatus } from './utils/format';
     ActivityComponent,
   ],
   templateUrl: './app.component.html',
+  host: { '[class.rail]': 'collapsed || narrow' },
 })
-export class PrimeApp implements OnInit {
+export class PrimeApp implements OnInit, OnDestroy {
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly api = inject(PrimeApiService);
 
@@ -59,16 +67,50 @@ export class PrimeApp implements OnInit {
   events: AuditEvent[] = [];
   menuOpen = false;
   clearOpen = false;
+  logoutOpen = false;
+  collapsed = this.readCollapsed();
+  narrow = false;
+  private narrowQuery?: MediaQueryList;
+  private readonly onNarrow = (event: MediaQueryListEvent) => {
+    this.narrow = event.matches;
+    this.cdr.markForCheck();
+  };
   archives: QueueArchive[] = [];
   archiveDetail: ArchiveDetail | null = null;
   view: 'hallazgos' | 'actividad' | 'cuenta' | 'configuracion' | 'historial' = 'hallazgos';
 
   async ngOnInit(): Promise<void> {
+    this.narrowQuery = window.matchMedia?.('(max-width: 720px)');
+    if (this.narrowQuery) {
+      this.narrow = this.narrowQuery.matches;
+      this.narrowQuery.addEventListener('change', this.onNarrow);
+    }
     await this.task(async () => {
       const session = await this.api.session();
       this.user = session.user;
       if (this.user) await this.load();
     });
+  }
+
+  ngOnDestroy(): void {
+    this.narrowQuery?.removeEventListener('change', this.onNarrow);
+  }
+
+  toggleSidebar(): void {
+    this.collapsed = !this.collapsed;
+    try {
+      localStorage.setItem('prime.sidebar', this.collapsed ? '1' : '0');
+    } catch {
+      /* almacenamiento no disponible */
+    }
+  }
+
+  private readCollapsed(): boolean {
+    try {
+      return localStorage.getItem('prime.sidebar') === '1';
+    } catch {
+      return false;
+    }
   }
 
   openView(view: 'cuenta' | 'configuracion'): void {
@@ -236,6 +278,7 @@ export class PrimeApp implements OnInit {
     this.view = 'hallazgos';
     this.menuOpen = false;
     this.clearOpen = false;
+    this.logoutOpen = false;
     this.archives = [];
     this.archiveDetail = null;
     this.filters = { query: '', zone: '', status: '' };

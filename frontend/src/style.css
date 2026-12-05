@@ -8,3 +8,4 @@
 @import './styles/recovery.css' layer(legacy);
 @import './styles/detail.css' layer(legacy);
 @import './styles/responsive.css' layer(legacy);
+@import './styles/motion.css';

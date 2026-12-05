@@ -80,3 +80,16 @@
   color: var(--brand);
   margin-bottom: 32px;
 }
+
+.enrollment img {
+  display: block;
+  margin: 12px 0;
+  background: #fff;
+  padding: 8px;
+  border-radius: 8px;
+}
+.enrollment summary {
+  cursor: pointer;
+  font-size: 12px;
+  margin-bottom: 6px;
+}

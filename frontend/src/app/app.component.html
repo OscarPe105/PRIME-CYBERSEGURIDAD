@@ -8,9 +8,37 @@
   />
 } @else {
   <aside class="sidebar">
-    <div class="brand">
-      <prime-logo />
-      <div>PRIME<small>Triaje contextual</small></div>
+    <div class="brand-row">
+      <div class="brand">
+        <prime-logo />
+        <div>PRIME<small>Triaje contextual</small></div>
+      </div>
+      <button
+        type="button"
+        class="rail-toggle"
+        [attr.aria-label]="collapsed ? 'Expandir menú lateral' : 'Contraer menú lateral'"
+        [attr.aria-pressed]="collapsed"
+        [title]="collapsed ? 'Expandir menú' : 'Contraer menú'"
+        (click)="toggleSidebar()"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="16"
+          height="16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          @if (collapsed) {
+            <path d="m13 17 5-5-5-5M6 17l5-5-5-5" />
+          } @else {
+            <path d="m11 17-5-5 5-5M18 17l-5-5 5-5" />
+          }
+        </svg>
+      </button>
     </div>
     <div class="workspace">
       <span class="ws-kicker">Escenario</span>Apex · Laboratorio<small>Espacio académico</small>
@@ -34,7 +62,7 @@
         </button>
       }
       <a href="/ejemplo25.csv" download
-        ><span class="nav-ico" aria-hidden="true">↓</span><span>CSV de demostración</span></a
+        ><span class="nav-ico" aria-hidden="true">↓</span><span>CSV Demo</span></a
       >
     </nav>
     <div class="sidebar-bottom">
@@ -67,7 +95,17 @@
           <span class="chevron" aria-hidden="true">{{ menuOpen ? '▾' : '▴' }}</span>
         </button>
       </div>
-      <button class="logout" (click)="logout()" [disabled]="busy">Cerrar sesión</button>
+      <button
+        class="logout"
+        type="button"
+        aria-label="Cerrar sesión"
+        title="Cerrar sesión"
+        (click)="logoutOpen = true"
+        [disabled]="busy"
+      >
+        <span class="nav-ico" aria-hidden="true">⏻</span
+        ><span class="logout-label">Cerrar sesión</span>
+      </button>
     </div>
   </aside>
   <main class="main">
@@ -85,7 +123,8 @@
                   ? 'Historial'
                   : 'Actividad'
         }}</b></span
-      ><span class="badge">Prototipo 0.1</span>
+      >
+      <span class="badge">Prototipo 0.1</span>
     </header>
     <section class="content">
       <div class="page-heading">
@@ -142,9 +181,7 @@
       @if (busy) {
         <p class="muted pulse" role="status">Procesando…</p>
       }
-      @if (recovery.length) {
-        <prime-recovery [recovery]="recovery" (dismissed)="recovery = []" />
-      }
+      <prime-recovery [recovery]="recovery" (dismissed)="recovery = []" />
       @if (view === 'hallazgos') {
         <prime-findings
           [findings]="findings"
@@ -200,5 +237,16 @@
     Estás a punto de limpiar <b>{{ findings.length }}</b> hallazgos de la cola. Se guardarán en el
     <b>Historial de cola de tratamiento</b> con la fecha, tu usuario y el detalle de cada uno. Nada
     se borra, pero la cola quedará vacía.
+  </prime-confirm-dialog>
+  <prime-confirm-dialog
+    [open]="logoutOpen"
+    title="¿Cerrar sesión?"
+    confirmLabel="Cerrar sesión"
+    [busy]="busy"
+    (confirmed)="logout()"
+    (cancelled)="logoutOpen = false"
+  >
+    Tendrás que volver a ingresar tu correo, contraseña y código de verificación para entrar de
+    nuevo.
   </prime-confirm-dialog>
 }

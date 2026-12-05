@@ -8,10 +8,13 @@ import {
   type OnDestroy,
 } from '@angular/core';
 import { copyText, downloadText } from '../utils/clipboard';
+import { HlmButton } from '../ui/button';
+import { ConfirmDialogComponent } from '../ui/confirm-dialog.component';
 
 @Component({
   selector: 'prime-recovery',
   standalone: true,
+  imports: [HlmButton, ConfirmDialogComponent],
   templateUrl: './recovery.component.html',
 })
 export class RecoveryComponent implements OnDestroy {
@@ -19,9 +22,27 @@ export class RecoveryComponent implements OnDestroy {
   @Output() dismissed = new EventEmitter<void>();
   copied = false;
   notice = '';
+  open = false;
+  confirming = false;
+  revealed = false;
   private readonly cdr = inject(ChangeDetectorRef);
   private copyTimer?: ReturnType<typeof setTimeout>;
   private destroyed = false;
+
+  toggle(): void {
+    if (this.open) {
+      this.open = false;
+      this.revealed = false;
+    } else {
+      this.confirming = true;
+    }
+  }
+
+  confirmReveal(): void {
+    this.confirming = false;
+    this.open = true;
+    this.revealed = true;
+  }
 
   async copyRecovery(): Promise<void> {
     try {

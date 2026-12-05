@@ -1,0 +1,16 @@
+IP,Hostname,Port,Port Protocol,CVSS,Severity,NVT Name,Summary,CVEs,Affected Software/OS
+10.77.10.10,PRIME-WS2008R2,445,tcp,8.1,High,Microsoft Windows SMB Server RCE (MS17-010),Ejecución remota por SMBv1 en sistema sin parche.,CVE-2017-0144,Windows Server 2008 R2 SP1
+10.77.10.10,PRIME-WS2008R2,3389,tcp,9.8,Critical,Microsoft Windows RDP RCE (BlueKeep),RDP pre-autenticación permite ejecución remota.,CVE-2019-0708,Windows Server 2008 R2 SP1
+10.77.10.10,PRIME-WS2008R2,3389,tcp,9.8,Critical,Microsoft Windows RDP RCE (DejaBlue),Variante pre-autenticación de BlueKeep en RDP.,CVE-2019-1182,Windows Server 2008 R2 SP1
+10.77.10.10,PRIME-WS2008R2,135,tcp,8.8,High,Windows Print Spooler RCE (PrintNightmare),Ejecución remota por Spooler con usuario de bajos privilegios.,CVE-2021-34527,Windows Server 2008 R2 SP1
+10.77.10.20,PRIME-WS2012R2,445,tcp,10.0,Critical,Netlogon Elevation of Privilege (Zerologon),Elevación a administrador de dominio vía Netlogon.,CVE-2020-1472,Windows Server 2012 R2
+10.77.10.20,PRIME-WS2012R2,135,tcp,8.8,High,Windows Print Spooler RCE (PrintNightmare),Ejecución remota por Spooler.,CVE-2021-34527,Windows Server 2012 R2
+10.77.10.20,PRIME-WS2012R2,389,tcp,8.8,High,Active Directory sAMAccountName spoofing,Suplantación de cuenta de equipo en AD.,CVE-2021-42278,Windows Server 2012 R2
+10.77.10.30,PRIME-CLIENTE2012,445,tcp,8.1,High,Microsoft Windows SMB Server RCE (MS17-010),SMBv1 vulnerable en cliente.,CVE-2017-0144,Windows 8.1 / cliente 2012
+10.77.10.30,PRIME-CLIENTE2012,general,tcp,7.8,High,Windows Print Spooler Elevation of Privilege,Elevación local de privilegios.,CVE-2021-1675,Windows 8.1 / cliente 2012
+10.77.10.30,PRIME-CLIENTE2012,445,tcp,5.3,Medium,SMB Signing not required,El cliente no exige firma SMB (permite relay).,,Windows 8.1 / cliente 2012
+10.77.10.1,PRIME-FW,22,tcp,8.1,High,OpenSSH regreSSHion (race condition en sshd),RCE sin autenticar en OpenSSH 8.5p1 a 9.7p1.,CVE-2024-6387,OpenSSH / sudo en firewall Linux
+10.77.10.1,PRIME-FW,general,tcp,7.8,High,sudo Baron Samedit (heap overflow),Elevación local a root mediante sudoedit.,CVE-2021-3156,OpenSSH / sudo en firewall Linux
+10.77.10.40,PRIME-TEST,general,tcp,7.8,High,polkit pkexec Local Privilege Escalation (PwnKit),Elevación local a root mediante pkexec.,CVE-2021-4034,Linux de pruebas (polkit / nginx)
+10.77.10.10,PRIME-WS2008R2,3389,tcp,4.3,Medium,RDP sin Network Level Authentication,El servicio RDP no exige NLA.,,Windows Server 2008 R2 SP1
+10.77.10.40,PRIME-TEST,443,tcp,4.3,Medium,SSL/TLS: protocolos obsoletos (TLS 1.0/1.1) habilitados,El servidor web acepta TLS 1.0 y 1.1.,,Linux de pruebas (polkit / nginx)
