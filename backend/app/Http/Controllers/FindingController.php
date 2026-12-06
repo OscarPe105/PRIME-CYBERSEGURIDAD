@@ -45,7 +45,8 @@ final class FindingController extends Controller
 
     public function history(int $id): array
     {
-        abort_unless(DB::table('findings')->find($id), 404);
+        $finding = DB::table('findings')->find($id);
+        abort_unless($finding, 404);
         $revisions = DB::table('triage_revisions')->where('finding_id', $id)->orderBy('id')->get();
         $revisions->transform(function ($revision) {
             $revision->snapshot = json_decode($revision->snapshot, true);
@@ -57,7 +58,15 @@ final class FindingController extends Controller
         return [
             'revisions' => $revisions,
             'evidence' => DB::table('evidence_files')->where('finding_id', $id)
-                ->get(['id', 'name', 'sha256', 'size', 'created_at']),
+                ->get(['id', 'name', 'sha256', 'size', 'created_at', 'uploaded_by'])
+                ->map(fn ($evidence) => [
+                    'id' => $evidence->id,
+                    'name' => $evidence->name,
+                    'sha256' => $evidence->sha256,
+                    'size' => $evidence->size,
+                    'created_at' => $evidence->created_at,
+                    'can_delete' => EvidenceController::canDelete($evidence, $finding),
+                ]),
         ];
     }
 

@@ -81,6 +81,13 @@ export class PrimeApiService {
     return this.request<{ id: number }>(`/findings/${id}/evidence`, 'POST', this.fileBody(file));
   }
 
+  deleteEvidence(findingId: number, evidenceId: number) {
+    return this.request<{ deleted: boolean }>(
+      `/findings/${findingId}/evidence/${evidenceId}`,
+      'DELETE',
+    );
+  }
+
   review(id: number, note: string) {
     return this.request<{ status: 'mitigado'; message: string }>(`/findings/${id}/review`, 'POST', {
       note,

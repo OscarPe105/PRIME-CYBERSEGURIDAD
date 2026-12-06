@@ -104,6 +104,8 @@ export interface Evidence {
   sha256: string;
   size: number;
   created_at: string;
+  /** El backend decide: quien la subió o un administrador, y solo antes del cierre. */
+  can_delete?: boolean;
 }
 
 export interface FindingHistory {

@@ -157,8 +157,31 @@
   }
   @for (e of history?.evidence || []; track e.id) {
     <div class="evidence-item">
-      <a [href]="'/api/evidence/' + e.id">{{ e.name }}</a
-      ><small>SHA256 {{ e.sha256 }}</small>
+      <div class="evidence-row">
+        <a [href]="'/api/evidence/' + e.id">{{ e.name }}</a>
+        @if (e.can_delete) {
+          <button
+            type="button"
+            class="evidence-delete"
+            [disabled]="busy"
+            [attr.aria-label]="'Eliminar evidencia ' + e.name"
+            (click)="pendingDelete = e"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M4 7h16M10 11v6m4-6v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            Eliminar
+          </button>
+        }
+      </div>
+      <small>SHA256 {{ e.sha256 }}</small>
     </div>
   }
   @if (user.role === 'administrador' && finding.status === 'propuesto') {
@@ -188,3 +211,14 @@
     </div>
   }
 </aside>
+<prime-confirm-dialog
+  [open]="!!pendingDelete"
+  title="¿Eliminar esta evidencia?"
+  confirmLabel="Sí, eliminar"
+  [destructive]="true"
+  (confirmed)="confirmDelete()"
+  (cancelled)="pendingDelete = null"
+>
+  Se eliminará «{{ pendingDelete?.name }}» de este hallazgo. Después puedes subir el archivo
+  correcto. La auditoría conserva el nombre y la huella SHA256 del archivo retirado.
+</prime-confirm-dialog>

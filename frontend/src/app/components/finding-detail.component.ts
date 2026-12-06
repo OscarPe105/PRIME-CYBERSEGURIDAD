@@ -7,7 +7,14 @@ import {
   type SimpleChanges,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { canWrite, type Finding, type FindingHistory, type User } from '../models/prime';
+import { ConfirmDialogComponent } from '../ui/confirm-dialog.component';
+import {
+  canWrite,
+  type Evidence,
+  type Finding,
+  type FindingHistory,
+  type User,
+} from '../models/prime';
 import { ctiStatus, date } from '../utils/format';
 
 /** Extensiones de evidencia aceptadas; el backend además comprueba el contenido real del archivo. */
@@ -28,7 +35,7 @@ export function evidenceProblem(file: File): string {
 @Component({
   selector: 'prime-finding-detail',
   standalone: true,
-  imports: [FormsModule],
+  imports: [FormsModule, ConfirmDialogComponent],
   templateUrl: './finding-detail.component.html',
 })
 export class FindingDetailComponent implements OnChanges {
@@ -42,10 +49,13 @@ export class FindingDetailComponent implements OnChanges {
   /** true mientras el archivo de evidencia se sube y se calcula su huella. */
   @Input() uploading = false;
   @Output() evidenceAttached = new EventEmitter<File>();
+  @Output() evidenceDeleted = new EventEmitter<Evidence>();
   @Output() reviewSubmitted = new EventEmitter<string>();
 
   treatment = '';
   reviewNote = '';
+  /** Evidencia esperando confirmación para eliminarse. */
+  pendingDelete: Evidence | null = null;
   dragging = false;
   evidenceError = '';
   private dragDepth = 0;
@@ -63,6 +73,12 @@ export class FindingDetailComponent implements OnChanges {
       this.reviewNote = '';
       this.evidenceError = '';
     }
+  }
+
+  confirmDelete(): void {
+    const evidence = this.pendingDelete;
+    this.pendingDelete = null;
+    if (evidence) this.evidenceDeleted.emit(evidence);
   }
 
   onFilePicked(event: Event): void {

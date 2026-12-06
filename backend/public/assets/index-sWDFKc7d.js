@@ -24390,7 +24390,7 @@ function FindingDetailComponent_Conditional_24_Template(rf, ctx) {
 function FindingDetailComponent_Conditional_78_Template(rf, ctx) {
   if (rf & 1) {
     const _r2 = ɵɵgetCurrentView();
-    ɵɵelementStart(0, "button", 12);
+    ɵɵelementStart(0, "button", 13);
     ɵɵlistener("click", function FindingDetailComponent_Conditional_78_Template_button_click_0_listener() {
       ɵɵrestoreView(_r2);
       const ctx_r0 = ɵɵnextContext();
@@ -24409,7 +24409,7 @@ function FindingDetailComponent_Conditional_83_Template(rf, ctx) {
     const _r3 = ɵɵgetCurrentView();
     ɵɵelementStart(0, "label");
     ɵɵtext(1, "Propuesta");
-    ɵɵelementStart(2, "textarea", 13);
+    ɵɵelementStart(2, "textarea", 14);
     ɵɵtwoWayListener("ngModelChange", function FindingDetailComponent_Conditional_83_Template_textarea_ngModelChange_2_listener($event) {
       ɵɵrestoreView(_r3);
       const ctx_r0 = ɵɵnextContext();
@@ -24417,7 +24417,7 @@ function FindingDetailComponent_Conditional_83_Template(rf, ctx) {
       return ɵɵresetView($event);
     });
     ɵɵelementEnd()();
-    ɵɵelementStart(3, "button", 14);
+    ɵɵelementStart(3, "button", 15);
     ɵɵlistener("click", function FindingDetailComponent_Conditional_83_Template_button_click_3_listener() {
       ɵɵrestoreView(_r3);
       const ctx_r0 = ɵɵnextContext();
@@ -24448,7 +24448,7 @@ function FindingDetailComponent_Conditional_84_Template(rf, ctx) {
 }
 function FindingDetailComponent_Conditional_87_Conditional_2_Template(rf, ctx) {
   if (rf & 1) {
-    ɵɵelement(0, "span", 18);
+    ɵɵelement(0, "span", 19);
     ɵɵelementStart(1, "strong");
     ɵɵtext(2, "Subiendo evidencia\u2026");
     ɵɵelementEnd();
@@ -24460,14 +24460,14 @@ function FindingDetailComponent_Conditional_87_Conditional_2_Template(rf, ctx) {
 function FindingDetailComponent_Conditional_87_Conditional_3_Template(rf, ctx) {
   if (rf & 1) {
     ɵɵnamespaceSVG();
-    ɵɵelementStart(0, "svg", 19);
-    ɵɵelement(1, "path", 20);
+    ɵɵelementStart(0, "svg", 20);
+    ɵɵelement(1, "path", 21);
     ɵɵelementEnd();
     ɵɵnamespaceHTML();
     ɵɵelementStart(2, "strong");
     ɵɵtext(3);
     ɵɵelementEnd();
-    ɵɵelementStart(4, "span", 21)(5, "span");
+    ɵɵelementStart(4, "span", 22)(5, "span");
     ɵɵtext(6, "TXT");
     ɵɵelementEnd();
     ɵɵelementStart(7, "span");
@@ -24491,7 +24491,7 @@ function FindingDetailComponent_Conditional_87_Conditional_3_Template(rf, ctx) {
 }
 function FindingDetailComponent_Conditional_87_Conditional_4_Template(rf, ctx) {
   if (rf & 1) {
-    ɵɵelementStart(0, "p", 17);
+    ɵɵelementStart(0, "p", 18);
     ɵɵtext(1);
     ɵɵelementEnd();
   }
@@ -24504,7 +24504,7 @@ function FindingDetailComponent_Conditional_87_Conditional_4_Template(rf, ctx) {
 function FindingDetailComponent_Conditional_87_Template(rf, ctx) {
   if (rf & 1) {
     const _r4 = ɵɵgetCurrentView();
-    ɵɵelementStart(0, "label", 15);
+    ɵɵelementStart(0, "label", 16);
     ɵɵlistener("dragenter", function FindingDetailComponent_Conditional_87_Template_label_dragenter_0_listener($event) {
       ɵɵrestoreView(_r4);
       const ctx_r0 = ɵɵnextContext();
@@ -24522,7 +24522,7 @@ function FindingDetailComponent_Conditional_87_Template(rf, ctx) {
       const ctx_r0 = ɵɵnextContext();
       return ɵɵresetView(ctx_r0.onDrop($event));
     });
-    ɵɵelementStart(1, "input", 16);
+    ɵɵelementStart(1, "input", 17);
     ɵɵlistener("change", function FindingDetailComponent_Conditional_87_Template_input_change_1_listener($event) {
       ɵɵrestoreView(_r4);
       const ctx_r0 = ɵɵnextContext();
@@ -24531,7 +24531,7 @@ function FindingDetailComponent_Conditional_87_Template(rf, ctx) {
     ɵɵelementEnd();
     ɵɵconditionalCreate(2, FindingDetailComponent_Conditional_87_Conditional_2_Template, 5, 0)(3, FindingDetailComponent_Conditional_87_Conditional_3_Template, 15, 1);
     ɵɵelementEnd();
-    ɵɵconditionalCreate(4, FindingDetailComponent_Conditional_87_Conditional_4_Template, 2, 1, "p", 17);
+    ɵɵconditionalCreate(4, FindingDetailComponent_Conditional_87_Conditional_4_Template, 2, 1, "p", 18);
   }
   if (rf & 2) {
     const ctx_r0 = ɵɵnextContext();
@@ -24545,41 +24545,69 @@ function FindingDetailComponent_Conditional_87_Template(rf, ctx) {
     ɵɵconditional(ctx_r0.evidenceError ? 4 : -1);
   }
 }
+function FindingDetailComponent_For_89_Conditional_4_Template(rf, ctx) {
+  if (rf & 1) {
+    const _r5 = ɵɵgetCurrentView();
+    ɵɵelementStart(0, "button", 26);
+    ɵɵlistener("click", function FindingDetailComponent_For_89_Conditional_4_Template_button_click_0_listener() {
+      ɵɵrestoreView(_r5);
+      const e_r6 = ɵɵnextContext().$implicit;
+      const ctx_r0 = ɵɵnextContext();
+      return ɵɵresetView(ctx_r0.pendingDelete = e_r6);
+    });
+    ɵɵnamespaceSVG();
+    ɵɵelementStart(1, "svg", 27);
+    ɵɵelement(2, "path", 28);
+    ɵɵelementEnd();
+    ɵɵtext(3, " Eliminar ");
+    ɵɵelementEnd();
+  }
+  if (rf & 2) {
+    const e_r6 = ɵɵnextContext().$implicit;
+    const ctx_r0 = ɵɵnextContext();
+    ɵɵproperty("disabled", ctx_r0.busy);
+    ɵɵattribute("aria-label", "Eliminar evidencia " + e_r6.name);
+  }
+}
 function FindingDetailComponent_For_89_Template(rf, ctx) {
   if (rf & 1) {
-    ɵɵelementStart(0, "div", 10)(1, "a", 22);
-    ɵɵtext(2);
+    ɵɵelementStart(0, "div", 10)(1, "div", 23)(2, "a", 24);
+    ɵɵtext(3);
     ɵɵelementEnd();
-    ɵɵelementStart(3, "small");
-    ɵɵtext(4);
+    ɵɵconditionalCreate(4, FindingDetailComponent_For_89_Conditional_4_Template, 4, 2, "button", 25);
+    ɵɵelementEnd();
+    ɵɵelementStart(5, "small");
+    ɵɵtext(6);
     ɵɵelementEnd()();
   }
   if (rf & 2) {
-    const e_r5 = ctx.$implicit;
-    ɵɵadvance();
-    ɵɵproperty("href", "/api/evidence/" + e_r5.id, ɵɵsanitizeUrl);
-    ɵɵadvance();
-    ɵɵtextInterpolate(e_r5.name);
+    const e_r6 = ctx.$implicit;
     ɵɵadvance(2);
-    ɵɵtextInterpolate1("SHA256 ", e_r5.sha256);
+    ɵɵproperty("href", "/api/evidence/" + e_r6.id, ɵɵsanitizeUrl);
+    ɵɵadvance();
+    ɵɵtextInterpolate(e_r6.name);
+    ɵɵadvance();
+    ɵɵconditional(e_r6.can_delete ? 4 : -1);
+    ɵɵadvance(2);
+    ɵɵtextInterpolate1("SHA256 ", e_r6.sha256);
   }
 }
 function FindingDetailComponent_Conditional_90_Template(rf, ctx) {
   if (rf & 1) {
-    const _r6 = ɵɵgetCurrentView();
+    const _r7 = ɵɵgetCurrentView();
     ɵɵelementStart(0, "label");
     ɵɵtext(1, "Resultado de revisi\xF3n");
-    ɵɵelementStart(2, "textarea", 23);
+    ɵɵelementStart(2, "textarea", 29);
     ɵɵtwoWayListener("ngModelChange", function FindingDetailComponent_Conditional_90_Template_textarea_ngModelChange_2_listener($event) {
-      ɵɵrestoreView(_r6);
+      ɵɵrestoreView(_r7);
       const ctx_r0 = ɵɵnextContext();
       ɵɵtwoWayBindingSet(ctx_r0.reviewNote, $event) || (ctx_r0.reviewNote = $event);
       return ɵɵresetView($event);
     });
     ɵɵelementEnd()();
-    ɵɵelementStart(3, "button", 14);
+    ɵɵelementStart(3, "button", 15);
     ɵɵlistener("click", function FindingDetailComponent_Conditional_90_Template_button_click_3_listener() {
-      ɵɵrestoreView(_r6);
+      ɵɵrestoreView(_r7);
       const ctx_r0 = ɵɵnextContext();
       return ɵɵresetView(ctx_r0.reviewSubmitted.emit(ctx_r0.reviewNote));
     });
@@ -24607,14 +24635,14 @@ function FindingDetailComponent_For_94_Template(rf, ctx) {
     ɵɵelementEnd()();
   }
   if (rf & 2) {
-    const r_r7 = ctx.$implicit;
+    const r_r8 = ctx.$implicit;
     const ctx_r0 = ɵɵnextContext();
     ɵɵadvance(2);
-    ɵɵtextInterpolate2("Revisi\xF3n ", r_r7.id, " \xB7 ", r_r7.calculation.display_score);
+    ɵɵtextInterpolate2("Revisi\xF3n ", r_r8.id, " \xB7 ", r_r8.calculation.display_score);
     ɵɵadvance(2);
-    ɵɵtextInterpolate2("", ctx_r0.date(r_r7.created_at), " \xB7 ", r_r7.policy_version);
+    ɵɵtextInterpolate2("", ctx_r0.date(r_r8.created_at), " \xB7 ", r_r8.policy_version);
     ɵɵadvance(2);
-    ɵɵtextInterpolate2("EPSS ", ctx_r0.ctiStatus(r_r7.snapshot.epss.status), " \xB7 KEV ", ctx_r0.ctiStatus(r_r7.snapshot.kev.status));
+    ɵɵtextInterpolate2("EPSS ", ctx_r0.ctiStatus(r_r8.snapshot.epss.status), " \xB7 KEV ", ctx_r0.ctiStatus(r_r8.snapshot.kev.status));
   }
 }
 const EVIDENCE_EXTENSIONS = ["txt", "json", "png", "pdf"];
@@ -24639,9 +24667,11 @@ class FindingDetailComponent {
     this.treatmentProposed = new EventEmitter();
     this.uploading = false;
     this.evidenceAttached = new EventEmitter();
+    this.evidenceDeleted = new EventEmitter();
     this.reviewSubmitted = new EventEmitter();
     this.treatment = "";
     this.reviewNote = "";
+    this.pendingDelete = null;
     this.dragging = false;
     this.evidenceError = "";
     this.dragDepth = 0;
@@ -24658,6 +24688,12 @@ class FindingDetailComponent {
       this.reviewNote = "";
       this.evidenceError = "";
     }
+  }
+  confirmDelete() {
+    const evidence = this.pendingDelete;
+    this.pendingDelete = null;
+    if (evidence)
+      this.evidenceDeleted.emit(evidence);
   }
   onFilePicked(event) {
     const input = event.target;
@@ -24712,7 +24748,7 @@ class FindingDetailComponent {
     };
   }
   static {
-    this.\u0275cmp = /* @__PURE__ */ ɵɵdefineComponent({ type: FindingDetailComponent, selectors: [["prime-finding-detail"]], inputs: { finding: "finding", user: "user", history: "history", busy: "busy", uploading: "uploading" }, outputs: { closed: "closed", ctiRequested: "ctiRequested", treatmentProposed: "treatmentProposed", evidenceAttached: "evidenceAttached", reviewSubmitted: "reviewSubmitted" }, features: [ɵɵNgOnChangesFeature], decls: 95, vars: 36, consts: [[1, "drawer-shade", 3, "click"], [1, "drawer"], [1, "drawer-heading"], [1, "eyebrow"], ["aria-label", "Cerrar detalle", 1, "close", 3, "click"], [1, "muted"], [1, "detail-score"], [1, "context-text"], [1, "vector"], [1, "secondary", 3, "disabled"], [1, "evidence-item"], [1, "revision"], [1, "secondary", 3, "click", "disabled"], ["rows", "3", "placeholder", "Control, alcance, compatibilidad y prueba de verificaci\xF3n\u2026", 3, "ngModelChange", "ngModel"], [1, "primary", 3, "click", "disabled"], [1, "dropzone", 3, "dragenter", "dragover", "dragleave", "drop"], ["type", "file", "accept", ".txt,.json,.png,.pdf,text/plain,application/json,image/png,application/pdf", 1, "sr-only", 3, "change", "disabled"], ["role", "alert", 1, "dropzone-error"], ["aria-hidden", "true", 1, "dropzone-spinner"], ["viewBox", "0 0 24 24", "aria-hidden", "true", 1, "dropzone-icon"], ["d", "M12 16V4m0 0-4.5 4.5M12 4l4.5 4.5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3", "fill", "none", "stroke", "currentColor", "stroke-width", "1.8", "stroke-linecap", "round", "stroke-linejoin", "round"], [1, "dropzone-types"], [3, "href"], ["rows", "3", "placeholder", "Describa qu\xE9 evidencia verific\xF3 y sus l\xEDmites\u2026", 3, "ngModelChange", "ngModel"]], template: function FindingDetailComponent_Template(rf, ctx) {
+    this.\u0275cmp = /* @__PURE__ */ ɵɵdefineComponent({ type: FindingDetailComponent, selectors: [["prime-finding-detail"]], inputs: { finding: "finding", user: "user", history: "history", busy: "busy", uploading: "uploading" }, outputs: { closed: "closed", ctiRequested: "ctiRequested", treatmentProposed: "treatmentProposed", evidenceAttached: "evidenceAttached", evidenceDeleted: "evidenceDeleted", reviewSubmitted: "reviewSubmitted" }, features: [ɵɵNgOnChangesFeature], decls: 97, vars: 39, consts: [[1, "drawer-shade", 3, "click"], [1, "drawer"], [1, "drawer-heading"], [1, "eyebrow"], ["aria-label", "Cerrar detalle", 1, "close", 3, "click"], [1, "muted"], [1, "detail-score"], [1, "context-text"], [1, "vector"], [1, "secondary", 3, "disabled"], [1, "evidence-item"], [1, "revision"], ["title", "\xBFEliminar esta evidencia?", "confirmLabel", "S\xED, eliminar", 3, "confirmed", "cancelled", "open", "destructive"], [1, "secondary", 3, "click", "disabled"], ["rows", "3", "placeholder", "Control, alcance, compatibilidad y prueba de verificaci\xF3n\u2026", 3, "ngModelChange", "ngModel"], [1, "primary", 3, "click", "disabled"], [1, "dropzone", 3, "dragenter", "dragover", "dragleave", "drop"], ["type", "file", "accept", ".txt,.json,.png,.pdf,text/plain,application/json,image/png,application/pdf", 1, "sr-only", 3, "change", "disabled"], ["role", "alert", 1, "dropzone-error"], ["aria-hidden", "true", 1, "dropzone-spinner"], ["viewBox", "0 0 24 24", "aria-hidden", "true", 1, "dropzone-icon"], ["d", "M12 16V4m0 0-4.5 4.5M12 4l4.5 4.5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3", "fill", "none", "stroke", "currentColor", "stroke-width", "1.8", "stroke-linecap", "round", "stroke-linejoin", "round"], [1, "dropzone-types"], [1, "evidence-row"], [3, "href"], ["type", "button", 1, "evidence-delete", 3, "disabled"], ["type", "button", 1, "evidence-delete", 3, "click", "disabled"], ["viewBox", "0 0 24 24", "aria-hidden", "true"], ["d", "M4 7h16M10 11v6m4-6v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2", "fill", "none", "stroke", "currentColor", "stroke-width", "1.8", "stroke-linecap", "round", "stroke-linejoin", "round"], ["rows", "3", "placeholder", "Describa qu\xE9 evidencia verific\xF3 y sus l\xEDmites\u2026", 3, "ngModelChange", "ngModel"]], template: function FindingDetailComponent_Template(rf, ctx) {
       if (rf & 1) {
         ɵɵelementStart(0, "div", 0);
         ɵɵlistener("click", function FindingDetailComponent_Template_div_click_0_listener() {
@@ -24836,12 +24872,20 @@ class FindingDetailComponent {
         ɵɵtext(86, "Evidencias");
         ɵɵelementEnd();
         ɵɵconditionalCreate(87, FindingDetailComponent_Conditional_87_Template, 5, 10);
-        ɵɵrepeaterCreate(88, FindingDetailComponent_For_89_Template, 5, 3, "div", 10, _forTrack0$1);
+        ɵɵrepeaterCreate(88, FindingDetailComponent_For_89_Template, 7, 4, "div", 10, _forTrack0$1);
         ɵɵconditionalCreate(90, FindingDetailComponent_Conditional_90_Template, 5, 2);
         ɵɵelementStart(91, "h3");
         ɵɵtext(92, "Historial inalterado");
         ɵɵelementEnd();
         ɵɵrepeaterCreate(93, FindingDetailComponent_For_94_Template, 7, 6, "div", 11, _forTrack0$1);
+        ɵɵelementEnd();
+        ɵɵelementStart(95, "prime-confirm-dialog", 12);
+        ɵɵlistener("confirmed", function FindingDetailComponent_Template_prime_confirm_dialog_confirmed_95_listener() {
+          return ctx.confirmDelete();
+        })("cancelled", function FindingDetailComponent_Template_prime_confirm_dialog_cancelled_95_listener() {
+          return ctx.pendingDelete = null;
+        });
+        ɵɵtext(96);
         ɵɵelementEnd();
       }
       if (rf & 2) {
@@ -24894,13 +24938,17 @@ class FindingDetailComponent {
         ɵɵadvance(4);
         ɵɵconditional(ctx.canWrite ? 87 : -1);
         ɵɵadvance();
-        ɵɵrepeater((ctx.history == null ? null : ctx.history.evidence) || ɵɵpureFunction0(34, _c0));
+        ɵɵrepeater((ctx.history == null ? null : ctx.history.evidence) || ɵɵpureFunction0(37, _c0));
         ɵɵadvance(2);
         ɵɵconditional(ctx.user.role === "administrador" && ctx.finding.status === "propuesto" ? 90 : -1);
         ɵɵadvance(3);
-        ɵɵrepeater((ctx.history == null ? null : ctx.history.revisions) || ɵɵpureFunction0(35, _c0));
+        ɵɵrepeater((ctx.history == null ? null : ctx.history.revisions) || ɵɵpureFunction0(38, _c0));
+        ɵɵadvance(2);
+        ɵɵproperty("open", !!ctx.pendingDelete)("destructive", true);
+        ɵɵadvance();
+        ɵɵtextInterpolate1(" Se eliminar\xE1 \xAB", ctx.pendingDelete == null ? null : ctx.pendingDelete.name, "\xBB de este hallazgo. Despu\xE9s puedes subir el archivo correcto. La auditor\xEDa conserva el nombre y la huella SHA256 del archivo retirado.\n");
       }
-    }, dependencies: [FormsModule, DefaultValueAccessor, NgControlStatus, NgModel], encapsulation: 2 });
+    }, dependencies: [FormsModule, DefaultValueAccessor, NgControlStatus, NgModel, ConfirmDialogComponent], encapsulation: 2 });
   }
 }
 
@@ -28576,6 +28624,9 @@ class PrimeApiService {
     attach(id, file) {
         return this.request(`/findings/${id}/evidence`, 'POST', this.fileBody(file));
     }
+    deleteEvidence(findingId, evidenceId) {
+        return this.request(`/findings/${findingId}/evidence/${evidenceId}`, 'DELETE');
+    }
     review(id, note) {
         return this.request(`/findings/${id}/review`, 'POST', {
             note,
@@ -29125,6 +29176,10 @@ function PrimeApp_Conditional_1_Conditional_88_Template(rf, ctx) {
       ɵɵrestoreView(_r9);
       const ctx_r1 = ɵɵnextContext(2);
       return ɵɵresetView(ctx_r1.attach($event));
+    })("evidenceDeleted", function PrimeApp_Conditional_1_Conditional_88_Template_prime_finding_detail_evidenceDeleted_0_listener($event) {
+      ɵɵrestoreView(_r9);
+      const ctx_r1 = ɵɵnextContext(2);
+      return ɵɵresetView(ctx_r1.deleteEvidence($event));
     })("reviewSubmitted", function PrimeApp_Conditional_1_Conditional_88_Template_prime_finding_detail_reviewSubmitted_0_listener($event) {
       ɵɵrestoreView(_r9);
       const ctx_r1 = ɵɵnextContext(2);
@@ -29510,6 +29565,16 @@ class PrimeApp {
       this.uploadingEvidence = false;
     }
   }
+  async deleteEvidence(evidence) {
+    const id = this.selected?.id;
+    if (id === void 0)
+      return;
+    await this.task(async () => {
+      await this.api.deleteEvidence(id, evidence.id);
+      await this.loadHistory(id);
+      this.notice = `Evidencia \xAB${evidence.name}\xBB eliminada. Ya puedes subir el archivo correcto.`;
+    });
+  }
   async review(note) {
     const id = this.selected?.id;
     if (id === void 0)
@@ -29609,7 +29674,7 @@ class PrimeApp {
       if (rf & 2) {
         ɵɵclassProp("rail", ctx.collapsed || ctx.narrow);
       }
-    }, decls: 2, vars: 1, consts: [[3, "mfa", "error", "busy"], [3, "loginSubmitted", "codeSubmitted", "mfa", "error", "busy"], [1, "sidebar"], [1, "brand-row"], [1, "brand"], ["type", "button", 1, "rail-toggle", 3, "click", "title"], ["viewBox", "0 0 24 24", "width", "16", "height", "16", "fill", "none", "stroke", "currentColor", "stroke-width", "2.2", "stroke-linecap", "round", "stroke-linejoin", "round", "aria-hidden", "true"], ["d", "m13 17 5-5-5-5M6 17l5-5-5-5"], ["d", "m11 17-5-5 5-5M18 17l-5-5 5-5"], [1, "workspace"], [1, "ws-kicker"], [1, "nav-label"], [1, "nav"], ["aria-label", "Hallazgos", 3, "click"], ["aria-hidden", "true", 1, "nav-ico"], ["aria-label", "Historial", 3, "click"], ["aria-label", "Actividad", 3, "active"], ["href", "/ejemplo25.csv", "download", ""], [1, "sidebar-bottom"], [1, "env-chip"], [1, "online"], [1, "user-menu"], ["role", "menu", 1, "user-menu-list"], ["aria-haspopup", "menu", 1, "avatar-row", 3, "click"], ["aria-hidden", "true", 1, "chevron"], ["type", "button", "aria-label", "Cerrar sesi\xF3n", "title", "Cerrar sesi\xF3n", 1, "logout", 3, "click", "disabled"], [1, "logout-label"], [1, "main"], [1, "topbar"], [1, "badge"], [1, "content"], [1, "page-heading"], [1, "eyebrow"], [1, "muted"], [1, "actions"], ["role", "alert", 1, "alert", "error"], ["role", "status", 1, "alert", "notice"], ["role", "status", 1, "muted", "pulse"], [3, "dismissed", "recovery"], [3, "findings", "filters", "policy", "busy", "canClear"], [3, "user"], [3, "archives", "detail"], [3, "events"], [1, "page-foot"], [3, "finding", "history", "user", "busy", "uploading"], ["title", "\xBFLimpiar la cola de tratamiento?", "confirmLabel", "Limpiar cola", 3, "confirmed", "cancelled", "open", "destructive", "busy"], ["title", "\xBFCerrar sesi\xF3n?", "confirmLabel", "Cerrar sesi\xF3n", 3, "confirmed", "cancelled", "open", "busy"], ["aria-label", "Actividad", 3, "click"], ["role", "menuitem", 3, "click"], ["aria-hidden", "true"], ["href", "/api/export", 1, "button", "secondary"], [1, "button", "primary", "upload"], ["type", "file", "accept", ".csv", 3, "change", "disabled"], [3, "filtersChanged", "clearRequested", "findingSelected", "findings", "filters", "policy", "busy", "canClear"], [3, "opened", "back", "archives", "detail"], [3, "closed", "ctiRequested", "treatmentProposed", "evidenceAttached", "reviewSubmitted", "finding", "history", "user", "busy", "uploading"]], template: function PrimeApp_Template(rf, ctx) {
+    }, decls: 2, vars: 1, consts: [[3, "mfa", "error", "busy"], [3, "loginSubmitted", "codeSubmitted", "mfa", "error", "busy"], [1, "sidebar"], [1, "brand-row"], [1, "brand"], ["type", "button", 1, "rail-toggle", 3, "click", "title"], ["viewBox", "0 0 24 24", "width", "16", "height", "16", "fill", "none", "stroke", "currentColor", "stroke-width", "2.2", "stroke-linecap", "round", "stroke-linejoin", "round", "aria-hidden", "true"], ["d", "m13 17 5-5-5-5M6 17l5-5-5-5"], ["d", "m11 17-5-5 5-5M18 17l-5-5 5-5"], [1, "workspace"], [1, "ws-kicker"], [1, "nav-label"], [1, "nav"], ["aria-label", "Hallazgos", 3, "click"], ["aria-hidden", "true", 1, "nav-ico"], ["aria-label", "Historial", 3, "click"], ["aria-label", "Actividad", 3, "active"], ["href", "/ejemplo25.csv", "download", ""], [1, "sidebar-bottom"], [1, "env-chip"], [1, "online"], [1, "user-menu"], ["role", "menu", 1, "user-menu-list"], ["aria-haspopup", "menu", 1, "avatar-row", 3, "click"], ["aria-hidden", "true", 1, "chevron"], ["type", "button", "aria-label", "Cerrar sesi\xF3n", "title", "Cerrar sesi\xF3n", 1, "logout", 3, "click", "disabled"], [1, "logout-label"], [1, "main"], [1, "topbar"], [1, "badge"], [1, "content"], [1, "page-heading"], [1, "eyebrow"], [1, "muted"], [1, "actions"], ["role", "alert", 1, "alert", "error"], ["role", "status", 1, "alert", "notice"], ["role", "status", 1, "muted", "pulse"], [3, "dismissed", "recovery"], [3, "findings", "filters", "policy", "busy", "canClear"], [3, "user"], [3, "archives", "detail"], [3, "events"], [1, "page-foot"], [3, "finding", "history", "user", "busy", "uploading"], ["title", "\xBFLimpiar la cola de tratamiento?", "confirmLabel", "Limpiar cola", 3, "confirmed", "cancelled", "open", "destructive", "busy"], ["title", "\xBFCerrar sesi\xF3n?", "confirmLabel", "Cerrar sesi\xF3n", 3, "confirmed", "cancelled", "open", "busy"], ["aria-label", "Actividad", 3, "click"], ["role", "menuitem", 3, "click"], ["aria-hidden", "true"], ["href", "/api/export", 1, "button", "secondary"], [1, "button", "primary", "upload"], ["type", "file", "accept", ".csv", 3, "change", "disabled"], [3, "filtersChanged", "clearRequested", "findingSelected", "findings", "filters", "policy", "busy", "canClear"], [3, "opened", "back", "archives", "detail"], [3, "closed", "ctiRequested", "treatmentProposed", "evidenceAttached", "evidenceDeleted", "reviewSubmitted", "finding", "history", "user", "busy", "uploading"]], template: function PrimeApp_Template(rf, ctx) {
       if (rf & 1) {
         ɵɵconditionalCreate(0, PrimeApp_Conditional_0_Template, 1, 3, "prime-login", 0)(1, PrimeApp_Conditional_1_Template, 99, 33);
       }

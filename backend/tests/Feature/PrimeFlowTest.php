@@ -230,6 +230,7 @@ final class PrimeFlowTest extends TestCase
             ['POST', '/api/findings/1/cti'],
             ['POST', '/api/findings/1/propose'],
             ['POST', '/api/findings/1/evidence'],
+            ['DELETE', '/api/findings/1/evidence/1'],
             ['POST', '/api/findings/1/review'],
         ];
         foreach ($endpoints as [$method, $url]) {
@@ -270,6 +271,7 @@ final class PrimeFlowTest extends TestCase
         $this->postJson("/api/findings/$b/propose", ['treatment' => 'Intento del auditor: crear tratamiento.'])->assertForbidden();
         $this->postJson("/api/findings/$b/evidence", ['file' => UploadedFile::fake()->createWithContent('intento.txt', 'Intento del auditor.')])->assertForbidden();
         $this->postJson("/api/findings/$a/review", ['note' => 'Intento del auditor: aprobar tratamiento.'])->assertForbidden();
+        $this->deleteJson("/api/findings/$a/evidence/".DB::table('evidence_files')->value('id'))->assertForbidden();
         $this->postJson("/api/findings/$a/cti")->assertForbidden();
         $this->postJson('/api/queue/clear')->assertForbidden();
         $this->import($this->csv('T03', 'HOST-C'))->assertForbidden();
@@ -404,6 +406,49 @@ final class PrimeFlowTest extends TestCase
         $upload('falso.pdf', 'texto con extension pdf')->assertUnprocessable();
         $upload('vacio.txt', '')->assertUnprocessable();
         $this->assertSame(4, DB::table('evidence_files')->count());
+    }
+
+    public function test_evidence_can_be_withdrawn_by_uploader_or_admin_until_closure(): void
+    {
+        Storage::fake('local');
+        $this->asRole('analista');
+        $this->import($this->csv())->assertOk();
+        $id = DB::table('findings')->first()->id;
+        $attach = fn (string $name) => $this->postJson("/api/findings/$id/evidence", [
+            'file' => UploadedFile::fake()->createWithContent($name, "Contenido de $name"),
+        ])->assertOk()->json('id');
+
+        // Quien la subió puede retirarla: se borra fila y archivo, y la auditoría guarda nombre y huella.
+        $wrong = $attach('equivocado.txt');
+        $path = DB::table('evidence_files')->find($wrong)->path;
+        $this->getJson("/api/findings/$id/history")->assertJsonPath('evidence.0.can_delete', true);
+        $this->deleteJson("/api/findings/$id/evidence/$wrong")->assertOk();
+        $this->assertDatabaseMissing('evidence_files', ['id' => $wrong]);
+        Storage::disk('local')->assertMissing($path);
+        $event = DB::table('audit_events')->where('event', 'evidence_deleted')->first();
+        $this->assertSame('equivocado.txt', json_decode($event->details, true)['name']);
+        $this->assertSame(hash('sha256', 'Contenido de equivocado.txt'), json_decode($event->details, true)['sha256']);
+
+        // Otro analista no puede retirar evidencia ajena; un administrador sí.
+        $kept = $attach('correcto.txt');
+        $this->asRole('analista');
+        $this->getJson("/api/findings/$id/history")->assertJsonPath('evidence.0.can_delete', false);
+        $this->deleteJson("/api/findings/$id/evidence/$kept")->assertForbidden();
+        $this->asRole('administrador');
+        $this->deleteJson("/api/findings/$id/evidence/$kept")->assertOk();
+
+        // La evidencia debe pertenecer al hallazgo indicado.
+        $other = $attach('otro.txt');
+        $this->deleteJson('/api/findings/'.($id + 999)."/evidence/$other")->assertNotFound();
+
+        // Después del cierre la evidencia revisada ya no se puede retirar.
+        $this->asRole('analista');
+        $this->postJson("/api/findings/$id/propose", ['treatment' => 'Restringir el puerto 445.'])->assertOk();
+        $this->asRole('administrador');
+        $this->postJson("/api/findings/$id/review", ['note' => 'Revisión de la evidencia restante.'])->assertOk();
+        $this->getJson("/api/findings/$id/history")->assertJsonPath('evidence.0.can_delete', false);
+        $this->deleteJson("/api/findings/$id/evidence/$other")->assertStatus(409);
+        $this->assertDatabaseHas('evidence_files', ['id' => $other]);
     }
 
     public function test_cti_list_omits_raw_responses_but_history_keeps_them(): void

@@ -56,6 +56,44 @@ final class EvidenceController extends Controller
         return ['id' => $evidenceId];
     }
 
+    /** Quién puede retirar una evidencia: quien la subió o un administrador, y solo antes del cierre. */
+    public static function canDelete(object $evidence, object $finding): bool
+    {
+        $user = Auth::user();
+
+        return $user
+            && $finding->status !== 'mitigado'
+            && ((int) $evidence->uploaded_by === (int) $user->id || $user->role === 'administrador');
+    }
+
+    /**
+     * Retira una evidencia subida por error. Se borra el archivo, pero la auditoría conserva
+     * nombre, huella SHA256, tamaño y autor, para que el retiro quede trazable.
+     */
+    public function destroy(int $id, int $evidenceId): array
+    {
+        DB::transaction(function () use ($id, $evidenceId) {
+            $finding = DB::table('findings')->where('id', $id)->lockForUpdate()->first();
+            $evidence = DB::table('evidence_files')->where('id', $evidenceId)->where('finding_id', $id)->first();
+            abort_unless($finding && $evidence, 404);
+            abort_if($finding->status === 'mitigado', 409, 'El hallazgo ya fue cerrado: la evidencia revisada no se puede eliminar.');
+            abort_unless(self::canDelete($evidence, $finding), 403, 'Solo quien subió la evidencia o un administrador puede eliminarla.');
+
+            DB::table('evidence_files')->where('id', $evidenceId)->delete();
+            $this->audit->record('evidence_deleted', [
+                'finding' => $id,
+                'evidence' => $evidenceId,
+                'name' => $evidence->name,
+                'sha256' => $evidence->sha256,
+                'size' => $evidence->size,
+                'uploaded_by' => $evidence->uploaded_by,
+            ]);
+            Storage::disk('local')->delete($evidence->path);
+        });
+
+        return ['deleted' => true];
+    }
+
     public function download(int $id): StreamedResponse
     {
         $evidence = DB::table('evidence_files')->find($id);

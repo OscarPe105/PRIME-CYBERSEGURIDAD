@@ -34,6 +34,7 @@ Route::prefix('api')->group(function () {
         Route::post('findings/{id}/cti', [FindingController::class, 'enrich'])->middleware('throttle:20,1');
         Route::post('findings/{id}/propose', [TreatmentController::class, 'propose']);
         Route::post('findings/{id}/evidence', [EvidenceController::class, 'evidence']);
+        Route::delete('findings/{id}/evidence/{evidenceId}', [EvidenceController::class, 'destroy']);
     });
 
     Route::post('findings/{id}/review', [TreatmentController::class, 'review'])->middleware(RequireVerifiedRole::class.':administrador');

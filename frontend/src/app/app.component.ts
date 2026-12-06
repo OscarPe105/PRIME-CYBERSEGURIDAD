@@ -21,6 +21,7 @@ import {
   type ArchiveDetail,
   type AuditEvent,
   type Credentials,
+  type Evidence,
   type Finding,
   type FindingHistory,
   type FindingFilters,
@@ -212,6 +213,16 @@ export class PrimeApp implements OnInit, OnDestroy {
     } finally {
       this.uploadingEvidence = false;
     }
+  }
+
+  async deleteEvidence(evidence: Evidence): Promise<void> {
+    const id = this.selected?.id;
+    if (id === undefined) return;
+    await this.task(async () => {
+      await this.api.deleteEvidence(id, evidence.id);
+      await this.loadHistory(id);
+      this.notice = `Evidencia «${evidence.name}» eliminada. Ya puedes subir el archivo correcto.`;
+    });
   }
 
   async review(note: string): Promise<void> {

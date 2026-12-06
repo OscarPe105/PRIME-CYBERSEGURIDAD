@@ -210,3 +210,42 @@ details {
   background: #fdecec;
   border: 1px solid #f5c2c2;
 }
+
+/* Fila de evidencia con acción de eliminar */
+.evidence-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.evidence-row a {
+  overflow-wrap: anywhere;
+}
+.evidence-delete {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid #f5c2c2;
+  background: #fff;
+  color: #b42318;
+  font-size: 11px;
+  font-weight: 600;
+  transition:
+    background-color var(--motion-hover, 300ms) ease,
+    border-color var(--motion-hover, 300ms) ease;
+}
+.evidence-delete svg {
+  width: 14px;
+  height: 14px;
+}
+.evidence-delete:hover:not(:disabled),
+.evidence-delete:focus-visible {
+  background: #fdecec;
+  border-color: #b42318;
+}
+.evidence-delete:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
