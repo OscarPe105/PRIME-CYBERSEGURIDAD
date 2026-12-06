@@ -36,9 +36,7 @@ final class MfaService
 
             $recovery = [];
             if (! $user->mfa_confirmed) {
-                for ($index = 0; $index < 8; $index++) {
-                    $recovery[] = bin2hex(random_bytes(12));
-                }
+                $recovery = $this->newRecoveryCodes();
                 $hashes = array_map(fn ($value) => hash('sha256', $value), $recovery);
             }
 
@@ -50,6 +48,36 @@ final class MfaService
 
             return $recovery;
         });
+    }
+
+    /**
+     * Replace every recovery code of an enrolled user with a new set of 8.
+     * Only hashes are stored, so the plain codes are returned once and the previous ones stop working.
+     */
+    public function regenerateRecovery(int $userId): array
+    {
+        return DB::transaction(function () use ($userId) {
+            $user = DB::table('users')->where('id', $userId)->lockForUpdate()->first();
+            abort_unless($user && $user->mfa_confirmed, 409, 'El autenticador aún no está enrolado.');
+
+            $recovery = $this->newRecoveryCodes();
+            DB::table('users')->where('id', $userId)->update([
+                'recovery_hashes' => json_encode(array_map(fn ($value) => hash('sha256', $value), $recovery)),
+            ]);
+            $this->audit->record('recovery_regenerated', ['target_user' => $userId]);
+
+            return $recovery;
+        });
+    }
+
+    private function newRecoveryCodes(): array
+    {
+        $recovery = [];
+        for ($index = 0; $index < 8; $index++) {
+            $recovery[] = bin2hex(random_bytes(12));
+        }
+
+        return $recovery;
     }
 
     private function matchingRecoveryCode(array $hashes, string $code): ?int

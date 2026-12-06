@@ -58,6 +58,11 @@ final class AuthController extends Controller
         return ['csrf' => csrf_token(), 'recovery_codes' => $recovery, 'user' => $this->currentUser()];
     }
 
+    public function recoveryCodes(MfaService $mfa): array
+    {
+        return ['recovery_codes' => $mfa->regenerateRecovery((int) Auth::id())];
+    }
+
     public function logout(Request $request): array
     {
         $this->audit->record('logout');

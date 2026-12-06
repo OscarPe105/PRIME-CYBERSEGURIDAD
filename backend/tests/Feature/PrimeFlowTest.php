@@ -323,6 +323,24 @@ final class PrimeFlowTest extends TestCase
         $this->getJson('/api/findings')->assertUnauthorized();
     }
 
+    public function test_regenerated_recovery_codes_replace_the_previous_set(): void
+    {
+        $this->postJson('/api/auth/recovery-codes')->assertUnauthorized();
+        $user = $this->user();
+        $this->postJson('/api/auth/login', ['email' => $user->email, 'password' => 'Testing-password-123'])->assertOk();
+        $code = (new Totp)->code(Crypt::decryptString($user->mfa_secret), intdiv(time(), 30));
+        $old = $this->postJson('/api/auth/mfa', ['code' => $code])->assertOk()->json('recovery_codes');
+
+        $new = $this->postJson('/api/auth/recovery-codes')->assertOk()->assertJsonCount(8, 'recovery_codes')->json('recovery_codes');
+        $this->assertEmpty(array_intersect($old, $new));
+        $this->assertDatabaseHas('audit_events', ['event' => 'recovery_regenerated', 'user_id' => $user->id]);
+
+        $this->postJson('/api/auth/logout')->assertOk();
+        $this->postJson('/api/auth/login', ['email' => $user->email, 'password' => 'Testing-password-123'])->assertOk();
+        $this->postJson('/api/auth/mfa', ['code' => $old[0]])->assertUnprocessable();
+        $this->postJson('/api/auth/mfa', ['code' => $new[0]])->assertOk();
+    }
+
     public function test_expired_mfa_challenge_cannot_authenticate(): void
     {
         $user = $this->user();
@@ -362,6 +380,30 @@ final class PrimeFlowTest extends TestCase
             ->assertJsonMissingPath('evidence.0.path');
         $download = $this->get("/api/evidence/$evidenceId")->assertOk()->assertDownload('resultado.txt');
         $this->assertSame($content, $download->streamedContent());
+    }
+
+    public function test_evidence_accepts_only_txt_json_png_pdf_with_matching_content(): void
+    {
+        Storage::fake('local');
+        $this->asRole();
+        $this->import($this->csv())->assertOk();
+        $id = DB::table('findings')->first()->id;
+        $png = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==');
+        $upload = fn (string $name, string $content) => $this->postJson("/api/findings/$id/evidence", [
+            'file' => UploadedFile::fake()->createWithContent($name, $content),
+        ]);
+
+        $upload('nota.txt', 'Texto de evidencia.')->assertOk();
+        $upload('salida.json', '{"puerto": 445, "estado": "filtrado"}')->assertOk();
+        $upload('captura.png', $png)->assertOk();
+        $upload('informe.pdf', "%PDF-1.4\n1 0 obj << /Type /Catalog >> endobj\ntrailer << /Root 1 0 R >>\n%%EOF")->assertOk();
+
+        $upload('script.exe', 'MZ binario')->assertUnprocessable()->assertJsonValidationErrors('file');
+        $upload('pagina.html', '<html></html>')->assertUnprocessable();
+        $upload('falsa.png', 'esto es texto, no una imagen')->assertUnprocessable();
+        $upload('falso.pdf', 'texto con extension pdf')->assertUnprocessable();
+        $upload('vacio.txt', '')->assertUnprocessable();
+        $this->assertSame(4, DB::table('evidence_files')->count());
     }
 
     public function test_cti_list_omits_raw_responses_but_history_keeps_them(): void

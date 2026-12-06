@@ -24390,7 +24390,7 @@ function FindingDetailComponent_Conditional_24_Template(rf, ctx) {
 function FindingDetailComponent_Conditional_78_Template(rf, ctx) {
   if (rf & 1) {
     const _r2 = ɵɵgetCurrentView();
-    ɵɵelementStart(0, "button", 13);
+    ɵɵelementStart(0, "button", 12);
     ɵɵlistener("click", function FindingDetailComponent_Conditional_78_Template_button_click_0_listener() {
       ɵɵrestoreView(_r2);
       const ctx_r0 = ɵɵnextContext();
@@ -24409,7 +24409,7 @@ function FindingDetailComponent_Conditional_83_Template(rf, ctx) {
     const _r3 = ɵɵgetCurrentView();
     ɵɵelementStart(0, "label");
     ɵɵtext(1, "Propuesta");
-    ɵɵelementStart(2, "textarea", 14);
+    ɵɵelementStart(2, "textarea", 13);
     ɵɵtwoWayListener("ngModelChange", function FindingDetailComponent_Conditional_83_Template_textarea_ngModelChange_2_listener($event) {
       ɵɵrestoreView(_r3);
       const ctx_r0 = ɵɵnextContext();
@@ -24417,7 +24417,7 @@ function FindingDetailComponent_Conditional_83_Template(rf, ctx) {
       return ɵɵresetView($event);
     });
     ɵɵelementEnd()();
-    ɵɵelementStart(3, "button", 15);
+    ɵɵelementStart(3, "button", 14);
     ɵɵlistener("click", function FindingDetailComponent_Conditional_83_Template_button_click_3_listener() {
       ɵɵrestoreView(_r3);
       const ctx_r0 = ɵɵnextContext();
@@ -24446,28 +24446,108 @@ function FindingDetailComponent_Conditional_84_Template(rf, ctx) {
     ɵɵtextInterpolate(ctx_r0.finding.treatment || "Sin propuesta");
   }
 }
+function FindingDetailComponent_Conditional_87_Conditional_2_Template(rf, ctx) {
+  if (rf & 1) {
+    ɵɵelement(0, "span", 18);
+    ɵɵelementStart(1, "strong");
+    ɵɵtext(2, "Subiendo evidencia\u2026");
+    ɵɵelementEnd();
+    ɵɵelementStart(3, "small");
+    ɵɵtext(4, "Guardando el archivo y calculando su huella SHA256");
+    ɵɵelementEnd();
+  }
+}
+function FindingDetailComponent_Conditional_87_Conditional_3_Template(rf, ctx) {
+  if (rf & 1) {
+    ɵɵnamespaceSVG();
+    ɵɵelementStart(0, "svg", 19);
+    ɵɵelement(1, "path", 20);
+    ɵɵelementEnd();
+    ɵɵnamespaceHTML();
+    ɵɵelementStart(2, "strong");
+    ɵɵtext(3);
+    ɵɵelementEnd();
+    ɵɵelementStart(4, "span", 21)(5, "span");
+    ɵɵtext(6, "TXT");
+    ɵɵelementEnd();
+    ɵɵelementStart(7, "span");
+    ɵɵtext(8, "JSON");
+    ɵɵelementEnd();
+    ɵɵelementStart(9, "span");
+    ɵɵtext(10, "PNG");
+    ɵɵelementEnd();
+    ɵɵelementStart(11, "span");
+    ɵɵtext(12, "PDF");
+    ɵɵelementEnd()();
+    ɵɵelementStart(13, "small");
+    ɵɵtext(14, "Un archivo a la vez \xB7 m\xE1ximo 2 MB \xB7 se valida su contenido");
+    ɵɵelementEnd();
+  }
+  if (rf & 2) {
+    const ctx_r0 = ɵɵnextContext(2);
+    ɵɵadvance(3);
+    ɵɵtextInterpolate(ctx_r0.dragging ? "Suelta el archivo aqu\xED" : "Arrastra un archivo o haz clic para elegirlo");
+  }
+}
+function FindingDetailComponent_Conditional_87_Conditional_4_Template(rf, ctx) {
+  if (rf & 1) {
+    ɵɵelementStart(0, "p", 17);
+    ɵɵtext(1);
+    ɵɵelementEnd();
+  }
+  if (rf & 2) {
+    const ctx_r0 = ɵɵnextContext(2);
+    ɵɵadvance();
+    ɵɵtextInterpolate(ctx_r0.evidenceError);
+  }
+}
 function FindingDetailComponent_Conditional_87_Template(rf, ctx) {
   if (rf & 1) {
     const _r4 = ɵɵgetCurrentView();
-    ɵɵelementStart(0, "label", 10);
-    ɵɵtext(1, "Adjuntar TXT, JSON, PNG o PDF");
-    ɵɵelementStart(2, "input", 16);
-    ɵɵlistener("change", function FindingDetailComponent_Conditional_87_Template_input_change_2_listener($event) {
+    ɵɵelementStart(0, "label", 15);
+    ɵɵlistener("dragenter", function FindingDetailComponent_Conditional_87_Template_label_dragenter_0_listener($event) {
       ɵɵrestoreView(_r4);
       const ctx_r0 = ɵɵnextContext();
-      return ɵɵresetView(ctx_r0.evidenceAttached.emit($event));
+      return ɵɵresetView(ctx_r0.onDragEnter($event));
+    })("dragover", function FindingDetailComponent_Conditional_87_Template_label_dragover_0_listener($event) {
+      ɵɵrestoreView(_r4);
+      const ctx_r0 = ɵɵnextContext();
+      return ɵɵresetView(ctx_r0.onDragOver($event));
+    })("dragleave", function FindingDetailComponent_Conditional_87_Template_label_dragleave_0_listener($event) {
+      ɵɵrestoreView(_r4);
+      const ctx_r0 = ɵɵnextContext();
+      return ɵɵresetView(ctx_r0.onDragLeave($event));
+    })("drop", function FindingDetailComponent_Conditional_87_Template_label_drop_0_listener($event) {
+      ɵɵrestoreView(_r4);
+      const ctx_r0 = ɵɵnextContext();
+      return ɵɵresetView(ctx_r0.onDrop($event));
     });
-    ɵɵelementEnd()();
+    ɵɵelementStart(1, "input", 16);
+    ɵɵlistener("change", function FindingDetailComponent_Conditional_87_Template_input_change_1_listener($event) {
+      ɵɵrestoreView(_r4);
+      const ctx_r0 = ɵɵnextContext();
+      return ɵɵresetView(ctx_r0.onFilePicked($event));
+    });
+    ɵɵelementEnd();
+    ɵɵconditionalCreate(2, FindingDetailComponent_Conditional_87_Conditional_2_Template, 5, 0)(3, FindingDetailComponent_Conditional_87_Conditional_3_Template, 15, 1);
+    ɵɵelementEnd();
+    ɵɵconditionalCreate(4, FindingDetailComponent_Conditional_87_Conditional_4_Template, 2, 1, "p", 17);
   }
   if (rf & 2) {
     const ctx_r0 = ɵɵnextContext();
-    ɵɵadvance(2);
+    ɵɵclassProp("dragging", ctx_r0.dragging)("uploading", ctx_r0.uploading)("disabled", ctx_r0.busy && !ctx_r0.uploading);
+    ɵɵattribute("aria-busy", ctx_r0.uploading);
+    ɵɵadvance();
     ɵɵproperty("disabled", ctx_r0.busy);
+    ɵɵadvance();
+    ɵɵconditional(ctx_r0.uploading ? 2 : 3);
+    ɵɵadvance(2);
+    ɵɵconditional(ctx_r0.evidenceError ? 4 : -1);
   }
 }
 function FindingDetailComponent_For_89_Template(rf, ctx) {
   if (rf & 1) {
-    ɵɵelementStart(0, "div", 11)(1, "a", 17);
+    ɵɵelementStart(0, "div", 10)(1, "a", 22);
     ɵɵtext(2);
     ɵɵelementEnd();
     ɵɵelementStart(3, "small");
@@ -24489,7 +24569,7 @@ function FindingDetailComponent_Conditional_90_Template(rf, ctx) {
     const _r6 = ɵɵgetCurrentView();
     ɵɵelementStart(0, "label");
     ɵɵtext(1, "Resultado de revisi\xF3n");
-    ɵɵelementStart(2, "textarea", 18);
+    ɵɵelementStart(2, "textarea", 23);
     ɵɵtwoWayListener("ngModelChange", function FindingDetailComponent_Conditional_90_Template_textarea_ngModelChange_2_listener($event) {
       ɵɵrestoreView(_r6);
       const ctx_r0 = ɵɵnextContext();
@@ -24497,7 +24577,7 @@ function FindingDetailComponent_Conditional_90_Template(rf, ctx) {
       return ɵɵresetView($event);
     });
     ɵɵelementEnd()();
-    ɵɵelementStart(3, "button", 15);
+    ɵɵelementStart(3, "button", 14);
     ɵɵlistener("click", function FindingDetailComponent_Conditional_90_Template_button_click_3_listener() {
       ɵɵrestoreView(_r6);
       const ctx_r0 = ɵɵnextContext();
@@ -24516,7 +24596,7 @@ function FindingDetailComponent_Conditional_90_Template(rf, ctx) {
 }
 function FindingDetailComponent_For_94_Template(rf, ctx) {
   if (rf & 1) {
-    ɵɵelementStart(0, "div", 12)(1, "b");
+    ɵɵelementStart(0, "div", 11)(1, "b");
     ɵɵtext(2);
     ɵɵelementEnd();
     ɵɵelementStart(3, "small");
@@ -24537,6 +24617,19 @@ function FindingDetailComponent_For_94_Template(rf, ctx) {
     ɵɵtextInterpolate2("EPSS ", ctx_r0.ctiStatus(r_r7.snapshot.epss.status), " \xB7 KEV ", ctx_r0.ctiStatus(r_r7.snapshot.kev.status));
   }
 }
+const EVIDENCE_EXTENSIONS = ["txt", "json", "png", "pdf"];
+const EVIDENCE_MAX_BYTES = 2 * 1024 * 1024;
+function evidenceProblem(file) {
+  const extension = file.name.includes(".") ? file.name.split(".").pop().toLowerCase() : "";
+  if (!EVIDENCE_EXTENSIONS.includes(extension)) {
+    return `\xAB${file.name}\xBB no es v\xE1lido. Solo se aceptan archivos TXT, JSON, PNG o PDF.`;
+  }
+  if (file.size === 0)
+    return `\xAB${file.name}\xBB est\xE1 vac\xEDo.`;
+  if (file.size > EVIDENCE_MAX_BYTES)
+    return `\xAB${file.name}\xBB supera el m\xE1ximo de 2 MB.`;
+  return "";
+}
 class FindingDetailComponent {
   constructor() {
     this.history = null;
@@ -24544,10 +24637,14 @@ class FindingDetailComponent {
     this.closed = new EventEmitter();
     this.ctiRequested = new EventEmitter();
     this.treatmentProposed = new EventEmitter();
+    this.uploading = false;
     this.evidenceAttached = new EventEmitter();
     this.reviewSubmitted = new EventEmitter();
     this.treatment = "";
     this.reviewNote = "";
+    this.dragging = false;
+    this.evidenceError = "";
+    this.dragDepth = 0;
     this.ctiStatus = ctiStatus;
     this.date = date;
   }
@@ -24559,7 +24656,55 @@ class FindingDetailComponent {
     if (change && change.previousValue?.id !== this.finding.id) {
       this.treatment = this.finding.treatment ?? "";
       this.reviewNote = "";
+      this.evidenceError = "";
     }
+  }
+  onFilePicked(event) {
+    const input = event.target;
+    this.submitEvidence(input.files);
+    input.value = "";
+  }
+  onDragEnter(event) {
+    event.preventDefault();
+    if (this.uploading || this.busy)
+      return;
+    this.dragDepth++;
+    this.dragging = true;
+  }
+  onDragOver(event) {
+    event.preventDefault();
+    if (event.dataTransfer)
+      event.dataTransfer.dropEffect = this.uploading || this.busy ? "none" : "copy";
+  }
+  onDragLeave(event) {
+    event.preventDefault();
+    this.dragDepth = Math.max(0, this.dragDepth - 1);
+    if (this.dragDepth === 0)
+      this.dragging = false;
+  }
+  onDrop(event) {
+    event.preventDefault();
+    this.dragDepth = 0;
+    this.dragging = false;
+    if (this.uploading || this.busy)
+      return;
+    this.submitEvidence(event.dataTransfer?.files ?? null);
+  }
+  submitEvidence(files) {
+    if (!files?.length)
+      return;
+    if (files.length > 1) {
+      this.evidenceError = "Suelta un solo archivo a la vez.";
+      return;
+    }
+    const file = files[0];
+    const problem = evidenceProblem(file);
+    if (problem) {
+      this.evidenceError = problem;
+      return;
+    }
+    this.evidenceError = "";
+    this.evidenceAttached.emit(file);
   }
   static {
     this.\u0275fac = function FindingDetailComponent_Factory(__ngFactoryType__) {
@@ -24567,7 +24712,7 @@ class FindingDetailComponent {
     };
   }
   static {
-    this.\u0275cmp = /* @__PURE__ */ ɵɵdefineComponent({ type: FindingDetailComponent, selectors: [["prime-finding-detail"]], inputs: { finding: "finding", user: "user", history: "history", busy: "busy" }, outputs: { closed: "closed", ctiRequested: "ctiRequested", treatmentProposed: "treatmentProposed", evidenceAttached: "evidenceAttached", reviewSubmitted: "reviewSubmitted" }, features: [ɵɵNgOnChangesFeature], decls: 95, vars: 36, consts: [[1, "drawer-shade", 3, "click"], [1, "drawer"], [1, "drawer-heading"], [1, "eyebrow"], ["aria-label", "Cerrar detalle", 1, "close", 3, "click"], [1, "muted"], [1, "detail-score"], [1, "context-text"], [1, "vector"], [1, "secondary", 3, "disabled"], [1, "button", "secondary", "upload"], [1, "evidence-item"], [1, "revision"], [1, "secondary", 3, "click", "disabled"], ["rows", "3", "placeholder", "Control, alcance, compatibilidad y prueba de verificaci\xF3n\u2026", 3, "ngModelChange", "ngModel"], [1, "primary", 3, "click", "disabled"], ["type", "file", "accept", ".txt,.json,.png,.pdf", 3, "change", "disabled"], [3, "href"], ["rows", "3", "placeholder", "Describa qu\xE9 evidencia verific\xF3 y sus l\xEDmites\u2026", 3, "ngModelChange", "ngModel"]], template: function FindingDetailComponent_Template(rf, ctx) {
+    this.\u0275cmp = /* @__PURE__ */ ɵɵdefineComponent({ type: FindingDetailComponent, selectors: [["prime-finding-detail"]], inputs: { finding: "finding", user: "user", history: "history", busy: "busy", uploading: "uploading" }, outputs: { closed: "closed", ctiRequested: "ctiRequested", treatmentProposed: "treatmentProposed", evidenceAttached: "evidenceAttached", reviewSubmitted: "reviewSubmitted" }, features: [ɵɵNgOnChangesFeature], decls: 95, vars: 36, consts: [[1, "drawer-shade", 3, "click"], [1, "drawer"], [1, "drawer-heading"], [1, "eyebrow"], ["aria-label", "Cerrar detalle", 1, "close", 3, "click"], [1, "muted"], [1, "detail-score"], [1, "context-text"], [1, "vector"], [1, "secondary", 3, "disabled"], [1, "evidence-item"], [1, "revision"], [1, "secondary", 3, "click", "disabled"], ["rows", "3", "placeholder", "Control, alcance, compatibilidad y prueba de verificaci\xF3n\u2026", 3, "ngModelChange", "ngModel"], [1, "primary", 3, "click", "disabled"], [1, "dropzone", 3, "dragenter", "dragover", "dragleave", "drop"], ["type", "file", "accept", ".txt,.json,.png,.pdf,text/plain,application/json,image/png,application/pdf", 1, "sr-only", 3, "change", "disabled"], ["role", "alert", 1, "dropzone-error"], ["aria-hidden", "true", 1, "dropzone-spinner"], ["viewBox", "0 0 24 24", "aria-hidden", "true", 1, "dropzone-icon"], ["d", "M12 16V4m0 0-4.5 4.5M12 4l4.5 4.5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3", "fill", "none", "stroke", "currentColor", "stroke-width", "1.8", "stroke-linecap", "round", "stroke-linejoin", "round"], [1, "dropzone-types"], [3, "href"], ["rows", "3", "placeholder", "Describa qu\xE9 evidencia verific\xF3 y sus l\xEDmites\u2026", 3, "ngModelChange", "ngModel"]], template: function FindingDetailComponent_Template(rf, ctx) {
       if (rf & 1) {
         ɵɵelementStart(0, "div", 0);
         ɵɵlistener("click", function FindingDetailComponent_Template_div_click_0_listener() {
@@ -24690,13 +24835,13 @@ class FindingDetailComponent {
         ɵɵelementStart(85, "h3");
         ɵɵtext(86, "Evidencias");
         ɵɵelementEnd();
-        ɵɵconditionalCreate(87, FindingDetailComponent_Conditional_87_Template, 3, 1, "label", 10);
-        ɵɵrepeaterCreate(88, FindingDetailComponent_For_89_Template, 5, 3, "div", 11, _forTrack0$1);
+        ɵɵconditionalCreate(87, FindingDetailComponent_Conditional_87_Template, 5, 10);
+        ɵɵrepeaterCreate(88, FindingDetailComponent_For_89_Template, 5, 3, "div", 10, _forTrack0$1);
         ɵɵconditionalCreate(90, FindingDetailComponent_Conditional_90_Template, 5, 2);
         ɵɵelementStart(91, "h3");
         ɵɵtext(92, "Historial inalterado");
         ɵɵelementEnd();
-        ɵɵrepeaterCreate(93, FindingDetailComponent_For_94_Template, 7, 6, "div", 12, _forTrack0$1);
+        ɵɵrepeaterCreate(93, FindingDetailComponent_For_94_Template, 7, 6, "div", 11, _forTrack0$1);
         ɵɵelementEnd();
       }
       if (rf & 2) {
@@ -28388,230 +28533,6 @@ class LoginComponent {
   }
 }
 
-async function copyText(text) {
-    try {
-        if (navigator.clipboard?.writeText) {
-            await navigator.clipboard.writeText(text);
-            return;
-        }
-    }
-    catch {
-        // Some browsers deny the Clipboard API but allow copying a selected field.
-    }
-    const field = document.createElement('textarea');
-    field.value = text;
-    field.setAttribute('readonly', '');
-    field.style.position = 'fixed';
-    field.style.left = '-9999px';
-    document.body.appendChild(field);
-    try {
-        field.select();
-        if (!document.execCommand('copy'))
-            throw new Error('No se pudo copiar.');
-    }
-    finally {
-        field.remove();
-    }
-}
-function downloadText(text, filename) {
-    const url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = filename;
-    link.click();
-    URL.revokeObjectURL(url);
-}
-
-function RecoveryComponent_Conditional_12_Conditional_0_Template(rf, ctx) {
-  if (rf & 1) {
-    ɵɵelementStart(0, "p", 8);
-    ɵɵtext(1);
-    ɵɵelementEnd();
-  }
-  if (rf & 2) {
-    const ctx_r0 = ɵɵnextContext(2);
-    ɵɵadvance();
-    ɵɵtextInterpolate(ctx_r0.notice);
-  }
-}
-function RecoveryComponent_Conditional_12_Conditional_1_For_2_Template(rf, ctx) {
-  if (rf & 1) {
-    ɵɵelementStart(0, "li", 11)(1, "span", 16);
-    ɵɵtext(2);
-    ɵɵelementEnd();
-    ɵɵelementStart(3, "code", 17);
-    ɵɵtext(4);
-    ɵɵelementEnd()();
-  }
-  if (rf & 2) {
-    const c_r3 = ctx.$implicit;
-    const \u0275$index_29_r4 = ctx.$index;
-    ɵɵadvance(2);
-    ɵɵtextInterpolate(\u0275$index_29_r4 + 1);
-    ɵɵadvance(2);
-    ɵɵtextInterpolate(c_r3);
-  }
-}
-function RecoveryComponent_Conditional_12_Conditional_1_Template(rf, ctx) {
-  if (rf & 1) {
-    const _r2 = ɵɵgetCurrentView();
-    ɵɵelementStart(0, "ol", 10);
-    ɵɵrepeaterCreate(1, RecoveryComponent_Conditional_12_Conditional_1_For_2_Template, 5, 2, "li", 11, ɵɵrepeaterTrackByIdentity);
-    ɵɵelementEnd();
-    ɵɵelementStart(3, "div", 12)(4, "button", 13);
-    ɵɵlistener("click", function RecoveryComponent_Conditional_12_Conditional_1_Template_button_click_4_listener() {
-      ɵɵrestoreView(_r2);
-      const ctx_r0 = ɵɵnextContext(2);
-      return ɵɵresetView(ctx_r0.copyRecovery());
-    });
-    ɵɵtext(5);
-    ɵɵelementEnd();
-    ɵɵelementStart(6, "button", 14);
-    ɵɵlistener("click", function RecoveryComponent_Conditional_12_Conditional_1_Template_button_click_6_listener() {
-      ɵɵrestoreView(_r2);
-      const ctx_r0 = ɵɵnextContext(2);
-      return ɵɵresetView(ctx_r0.downloadRecovery());
-    });
-    ɵɵtext(7, " Descargar .txt ");
-    ɵɵelementEnd();
-    ɵɵelementStart(8, "button", 15);
-    ɵɵlistener("click", function RecoveryComponent_Conditional_12_Conditional_1_Template_button_click_8_listener() {
-      ɵɵrestoreView(_r2);
-      const ctx_r0 = ɵɵnextContext(2);
-      return ɵɵresetView(ctx_r0.dismissed.emit());
-    });
-    ɵɵtext(9, " Ya los guard\xE9 ");
-    ɵɵelementEnd()();
-  }
-  if (rf & 2) {
-    const ctx_r0 = ɵɵnextContext(2);
-    ɵɵadvance();
-    ɵɵrepeater(ctx_r0.recovery);
-    ɵɵadvance(4);
-    ɵɵtextInterpolate1(" ", ctx_r0.copied ? "C\xF3digos copiados" : "Copiar todos", " ");
-  }
-}
-function RecoveryComponent_Conditional_12_Conditional_2_Template(rf, ctx) {
-  if (rf & 1) {
-    ɵɵelementStart(0, "p", 9);
-    ɵɵtext(1, " Los c\xF3digos solo se muestran una vez, al enrolar el autenticador. Reinicia el enrolamiento para generar c\xF3digos nuevos. ");
-    ɵɵelementEnd();
-  }
-}
-function RecoveryComponent_Conditional_12_Template(rf, ctx) {
-  if (rf & 1) {
-    ɵɵconditionalCreate(0, RecoveryComponent_Conditional_12_Conditional_0_Template, 2, 1, "p", 8);
-    ɵɵconditionalCreate(1, RecoveryComponent_Conditional_12_Conditional_1_Template, 10, 1)(2, RecoveryComponent_Conditional_12_Conditional_2_Template, 2, 0, "p", 9);
-  }
-  if (rf & 2) {
-    const ctx_r0 = ɵɵnextContext();
-    ɵɵconditional(ctx_r0.notice ? 0 : -1);
-    ɵɵadvance();
-    ɵɵconditional(ctx_r0.recovery.length ? 1 : 2);
-  }
-}
-class RecoveryComponent {
-  constructor() {
-    this.recovery = [];
-    this.dismissed = new EventEmitter();
-    this.copied = false;
-    this.notice = "";
-    this.open = false;
-    this.confirming = false;
-    this.revealed = false;
-    this.cdr = inject(ChangeDetectorRef);
-    this.destroyed = false;
-  }
-  toggle() {
-    if (this.open) {
-      this.open = false;
-      this.revealed = false;
-    } else {
-      this.confirming = true;
-    }
-  }
-  confirmReveal() {
-    this.confirming = false;
-    this.open = true;
-    this.revealed = true;
-  }
-  async copyRecovery() {
-    try {
-      await copyText(this.recovery.join("\n"));
-      if (this.destroyed)
-        return;
-      this.copied = true;
-      this.notice = "";
-      clearTimeout(this.copyTimer);
-      this.copyTimer = setTimeout(() => {
-        this.copied = false;
-        this.cdr.markForCheck();
-      }, 2e3);
-    } catch {
-      this.notice = "No se pudo copiar. Descarga el archivo o copia los c\xF3digos a mano.";
-    } finally {
-      if (!this.destroyed)
-        this.cdr.markForCheck();
-    }
-  }
-  downloadRecovery() {
-    const text = this.recovery.map((code, index) => `${index + 1}. ${code}`).join("\n") + "\n";
-    downloadText(text, "prime-codigos-recuperacion.txt");
-  }
-  ngOnDestroy() {
-    this.destroyed = true;
-    clearTimeout(this.copyTimer);
-  }
-  static {
-    this.\u0275fac = function RecoveryComponent_Factory(__ngFactoryType__) {
-      return new (__ngFactoryType__ || RecoveryComponent)();
-    };
-  }
-  static {
-    this.\u0275cmp = /* @__PURE__ */ ɵɵdefineComponent({ type: RecoveryComponent, selectors: [["prime-recovery"]], inputs: { recovery: "recovery" }, outputs: { dismissed: "dismissed" }, decls: 15, vars: 5, consts: [["role", "region", "aria-labelledby", "recovery-title", 1, "my-4", "rounded-ui", "border", "border-border", "bg-background", "p-4", "text-foreground", "sm:p-5"], [1, "flex", "flex-col", "gap-3", "sm:flex-row", "sm:items-center", "sm:justify-between"], ["id", "recovery-title", 1, "text-base", "font-semibold"], [1, "text-sm", "text-muted-foreground"], ["hlmBtn", "", "variant", "outline", "type", "button", "aria-controls", "recovery-panel", 1, "w-full", "sm:w-auto", 3, "click"], ["aria-hidden", "true"], ["id", "recovery-panel"], ["title", "\xBFMostrar los c\xF3digos de recuperaci\xF3n?", "confirmLabel", "S\xED, mostrar", 3, "confirmed", "cancelled", "open"], ["role", "status", 1, "alert", "notice", "mt-3"], [1, "mt-3", "text-sm", "text-muted-foreground"], [1, "mt-4", "grid", "list-none", "grid-cols-1", "gap-2", "p-0", "sm:grid-cols-2"], [1, "flex", "items-center", "gap-3", "rounded-md", "border", "border-border", "bg-muted", "px-3", "py-2", "font-mono", "text-xs"], [1, "mt-4", "flex", "flex-col", "gap-2", "sm:flex-row"], ["hlmBtn", "", "type", "button", 3, "click"], ["hlmBtn", "", "variant", "outline", "type", "button", 3, "click"], ["hlmBtn", "", "variant", "ghost", "type", "button", 3, "click"], [1, "w-4", "text-muted-foreground"], [1, "break-all"]], template: function RecoveryComponent_Template(rf, ctx) {
-      if (rf & 1) {
-        ɵɵelementStart(0, "section", 0)(1, "div", 1)(2, "div")(3, "h3", 2);
-        ɵɵtext(4, "C\xF3digos de recuperaci\xF3n");
-        ɵɵelementEnd();
-        ɵɵelementStart(5, "p", 3);
-        ɵɵtext(6, " Cada c\xF3digo sirve una sola vez. Sin ellos no podr\xE1s recuperar el acceso si pierdes el autenticador. ");
-        ɵɵelementEnd()();
-        ɵɵelementStart(7, "button", 4);
-        ɵɵlistener("click", function RecoveryComponent_Template_button_click_7_listener() {
-          return ctx.toggle();
-        });
-        ɵɵtext(8);
-        ɵɵelementStart(9, "span", 5);
-        ɵɵtext(10);
-        ɵɵelementEnd()()();
-        ɵɵelementStart(11, "div", 6);
-        ɵɵconditionalCreate(12, RecoveryComponent_Conditional_12_Template, 3, 2);
-        ɵɵelementEnd()();
-        ɵɵelementStart(13, "prime-confirm-dialog", 7);
-        ɵɵlistener("confirmed", function RecoveryComponent_Template_prime_confirm_dialog_confirmed_13_listener() {
-          return ctx.confirmReveal();
-        })("cancelled", function RecoveryComponent_Template_prime_confirm_dialog_cancelled_13_listener() {
-          return ctx.confirming = false;
-        });
-        ɵɵtext(14, " Aseg\xFArate de que nadie m\xE1s pueda ver tu pantalla: son credenciales de acceso.\n");
-        ɵɵelementEnd();
-      }
-      if (rf & 2) {
-        ɵɵadvance(7);
-        ɵɵattribute("aria-expanded", ctx.open);
-        ɵɵadvance();
-        ɵɵtextInterpolate1(" ", ctx.open ? "Ocultar c\xF3digos" : "Mostrar c\xF3digos", " ");
-        ɵɵadvance(2);
-        ɵɵtextInterpolate(ctx.open ? "\u25B4" : "\u25BE");
-        ɵɵadvance(2);
-        ɵɵconditional(ctx.open ? 12 : -1);
-        ɵɵadvance();
-        ɵɵproperty("open", ctx.confirming);
-      }
-    }, dependencies: [HlmButton, ConfirmDialogComponent], encapsulation: 2 });
-  }
-}
-
 class ApiError extends Error {
     constructor(message, status) {
         super(message);
@@ -28630,6 +28551,9 @@ class PrimeApiService {
     }
     verify(code) {
         return this.request('/auth/mfa', 'POST', { code });
+    }
+    regenerateRecovery() {
+        return this.request('/auth/recovery-codes', 'POST');
     }
     logout() {
         return this.request('/auth/logout', 'POST');
@@ -28703,6 +28627,264 @@ class PrimeApiService {
     }
     static { this.ɵfac = function PrimeApiService_Factory(__ngFactoryType__) { return new (__ngFactoryType__ || PrimeApiService)(); }; }
     static { this.ɵprov = /*@__PURE__*/ ɵɵdefineInjectable({ token: PrimeApiService, factory: PrimeApiService.ɵfac, providedIn: 'root' }); }
+}
+
+async function copyText(text) {
+    try {
+        if (navigator.clipboard?.writeText) {
+            await navigator.clipboard.writeText(text);
+            return;
+        }
+    }
+    catch {
+        // Some browsers deny the Clipboard API but allow copying a selected field.
+    }
+    const field = document.createElement('textarea');
+    field.value = text;
+    field.setAttribute('readonly', '');
+    field.style.position = 'fixed';
+    field.style.left = '-9999px';
+    document.body.appendChild(field);
+    try {
+        field.select();
+        if (!document.execCommand('copy'))
+            throw new Error('No se pudo copiar.');
+    }
+    finally {
+        field.remove();
+    }
+}
+function downloadText(text, filename) {
+    const url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    link.click();
+    URL.revokeObjectURL(url);
+}
+
+function RecoveryComponent_Conditional_12_Conditional_0_Template(rf, ctx) {
+  if (rf & 1) {
+    ɵɵelementStart(0, "p", 8);
+    ɵɵtext(1);
+    ɵɵelementEnd();
+  }
+  if (rf & 2) {
+    const ctx_r0 = ɵɵnextContext(2);
+    ɵɵadvance();
+    ɵɵtextInterpolate(ctx_r0.notice);
+  }
+}
+function RecoveryComponent_Conditional_12_Conditional_1_Template(rf, ctx) {
+  if (rf & 1) {
+    ɵɵelementStart(0, "p", 9);
+    ɵɵtext(1, "Generando c\xF3digos\u2026");
+    ɵɵelementEnd();
+  }
+}
+function RecoveryComponent_Conditional_12_Conditional_2_For_2_Template(rf, ctx) {
+  if (rf & 1) {
+    ɵɵelementStart(0, "li", 11)(1, "span", 16);
+    ɵɵtext(2);
+    ɵɵelementEnd();
+    ɵɵelementStart(3, "code", 17);
+    ɵɵtext(4);
+    ɵɵelementEnd()();
+  }
+  if (rf & 2) {
+    const c_r3 = ctx.$implicit;
+    const \u0275$index_33_r4 = ctx.$index;
+    ɵɵadvance(2);
+    ɵɵtextInterpolate(\u0275$index_33_r4 + 1);
+    ɵɵadvance(2);
+    ɵɵtextInterpolate(c_r3);
+  }
+}
+function RecoveryComponent_Conditional_12_Conditional_2_Template(rf, ctx) {
+  if (rf & 1) {
+    const _r2 = ɵɵgetCurrentView();
+    ɵɵelementStart(0, "ol", 10);
+    ɵɵrepeaterCreate(1, RecoveryComponent_Conditional_12_Conditional_2_For_2_Template, 5, 2, "li", 11, ɵɵrepeaterTrackByIdentity);
+    ɵɵelementEnd();
+    ɵɵelementStart(3, "div", 12)(4, "button", 13);
+    ɵɵlistener("click", function RecoveryComponent_Conditional_12_Conditional_2_Template_button_click_4_listener() {
+      ɵɵrestoreView(_r2);
+      const ctx_r0 = ɵɵnextContext(2);
+      return ɵɵresetView(ctx_r0.copyRecovery());
+    });
+    ɵɵtext(5);
+    ɵɵelementEnd();
+    ɵɵelementStart(6, "button", 14);
+    ɵɵlistener("click", function RecoveryComponent_Conditional_12_Conditional_2_Template_button_click_6_listener() {
+      ɵɵrestoreView(_r2);
+      const ctx_r0 = ɵɵnextContext(2);
+      return ɵɵresetView(ctx_r0.downloadRecovery());
+    });
+    ɵɵtext(7, " Descargar .txt ");
+    ɵɵelementEnd();
+    ɵɵelementStart(8, "button", 15);
+    ɵɵlistener("click", function RecoveryComponent_Conditional_12_Conditional_2_Template_button_click_8_listener() {
+      ɵɵrestoreView(_r2);
+      const ctx_r0 = ɵɵnextContext(2);
+      return ɵɵresetView(ctx_r0.dismiss());
+    });
+    ɵɵtext(9, " Ya los guard\xE9 ");
+    ɵɵelementEnd()();
+  }
+  if (rf & 2) {
+    const ctx_r0 = ɵɵnextContext(2);
+    ɵɵadvance();
+    ɵɵrepeater(ctx_r0.codes);
+    ɵɵadvance(4);
+    ɵɵtextInterpolate1(" ", ctx_r0.copied ? "C\xF3digos copiados" : "Copiar todos", " ");
+  }
+}
+function RecoveryComponent_Conditional_12_Template(rf, ctx) {
+  if (rf & 1) {
+    ɵɵconditionalCreate(0, RecoveryComponent_Conditional_12_Conditional_0_Template, 2, 1, "p", 8);
+    ɵɵconditionalCreate(1, RecoveryComponent_Conditional_12_Conditional_1_Template, 2, 0, "p", 9)(2, RecoveryComponent_Conditional_12_Conditional_2_Template, 10, 1);
+  }
+  if (rf & 2) {
+    const ctx_r0 = ɵɵnextContext();
+    ɵɵconditional(ctx_r0.notice ? 0 : -1);
+    ɵɵadvance();
+    ɵɵconditional(ctx_r0.loading ? 1 : ctx_r0.codes.length ? 2 : -1);
+  }
+}
+function RecoveryComponent_Conditional_15_Template(rf, ctx) {
+  if (rf & 1) {
+    ɵɵtext(0, " Se generar\xE1n 8 c\xF3digos nuevos y los anteriores dejar\xE1n de funcionar. Desc\xE1rgalos y gu\xE1rdalos. ");
+  }
+}
+class RecoveryComponent {
+  constructor() {
+    this.recovery = [];
+    this.dismissed = new EventEmitter();
+    this.copied = false;
+    this.notice = "";
+    this.open = false;
+    this.confirming = false;
+    this.revealed = false;
+    this.loading = false;
+    this.generated = [];
+    this.api = inject(PrimeApiService);
+    this.cdr = inject(ChangeDetectorRef);
+    this.destroyed = false;
+  }
+  /** Los del enrolamiento si siguen en memoria; si no, los generados aquí. */
+  get codes() {
+    return this.recovery.length ? this.recovery : this.generated;
+  }
+  toggle() {
+    if (this.open) {
+      this.open = false;
+      this.revealed = false;
+    } else {
+      this.confirming = true;
+    }
+  }
+  async confirmReveal() {
+    this.confirming = false;
+    this.open = true;
+    this.revealed = true;
+    this.notice = "";
+    if (this.codes.length)
+      return;
+    this.loading = true;
+    try {
+      this.generated = (await this.api.regenerateRecovery()).recovery_codes;
+    } catch (error) {
+      this.notice = error instanceof Error ? error.message : "No se pudieron generar los c\xF3digos.";
+    } finally {
+      this.loading = false;
+      if (!this.destroyed)
+        this.cdr.markForCheck();
+    }
+  }
+  dismiss() {
+    this.generated = [];
+    this.open = false;
+    this.revealed = false;
+    this.dismissed.emit();
+  }
+  async copyRecovery() {
+    try {
+      await copyText(this.codes.join("\n"));
+      if (this.destroyed)
+        return;
+      this.copied = true;
+      this.notice = "";
+      clearTimeout(this.copyTimer);
+      this.copyTimer = setTimeout(() => {
+        this.copied = false;
+        this.cdr.markForCheck();
+      }, 2e3);
+    } catch {
+      this.notice = "No se pudo copiar. Descarga el archivo o copia los c\xF3digos a mano.";
+    } finally {
+      if (!this.destroyed)
+        this.cdr.markForCheck();
+    }
+  }
+  downloadRecovery() {
+    const text = this.codes.map((code, index) => `${index + 1}. ${code}`).join("\n") + "\n";
+    downloadText(text, "prime-codigos-recuperacion.txt");
+  }
+  ngOnDestroy() {
+    this.destroyed = true;
+    clearTimeout(this.copyTimer);
+  }
+  static {
+    this.\u0275fac = function RecoveryComponent_Factory(__ngFactoryType__) {
+      return new (__ngFactoryType__ || RecoveryComponent)();
+    };
+  }
+  static {
+    this.\u0275cmp = /* @__PURE__ */ ɵɵdefineComponent({ type: RecoveryComponent, selectors: [["prime-recovery"]], inputs: { recovery: "recovery" }, outputs: { dismissed: "dismissed" }, decls: 16, vars: 6, consts: [["role", "region", "aria-labelledby", "recovery-title", 1, "my-4", "rounded-ui", "border", "border-border", "bg-background", "p-4", "text-foreground", "sm:p-5"], [1, "flex", "flex-col", "gap-3", "sm:flex-row", "sm:items-center", "sm:justify-between"], ["id", "recovery-title", 1, "text-base", "font-semibold"], [1, "text-sm", "text-muted-foreground"], ["hlmBtn", "", "variant", "outline", "type", "button", "aria-controls", "recovery-panel", 1, "w-full", "sm:w-auto", 3, "click"], ["aria-hidden", "true"], ["id", "recovery-panel"], ["title", "\xBFMostrar los c\xF3digos de recuperaci\xF3n?", "confirmLabel", "S\xED, mostrar", 3, "confirmed", "cancelled", "open"], ["role", "status", 1, "alert", "notice", "mt-3"], ["role", "status", 1, "mt-3", "text-sm", "text-muted-foreground", "pulse"], [1, "mt-4", "grid", "list-none", "grid-cols-1", "gap-2", "p-0", "sm:grid-cols-2"], [1, "flex", "items-center", "gap-3", "rounded-md", "border", "border-border", "bg-muted", "px-3", "py-2", "font-mono", "text-xs"], [1, "mt-4", "flex", "flex-col", "gap-2", "sm:flex-row"], ["hlmBtn", "", "type", "button", 3, "click"], ["hlmBtn", "", "variant", "outline", "type", "button", 3, "click"], ["hlmBtn", "", "variant", "ghost", "type", "button", 3, "click"], [1, "w-4", "text-muted-foreground"], [1, "break-all"]], template: function RecoveryComponent_Template(rf, ctx) {
+      if (rf & 1) {
+        ɵɵelementStart(0, "section", 0)(1, "div", 1)(2, "div")(3, "h3", 2);
+        ɵɵtext(4, "C\xF3digos de recuperaci\xF3n");
+        ɵɵelementEnd();
+        ɵɵelementStart(5, "p", 3);
+        ɵɵtext(6, " Cada c\xF3digo sirve una sola vez. Sin ellos no podr\xE1s recuperar el acceso si pierdes el autenticador. ");
+        ɵɵelementEnd()();
+        ɵɵelementStart(7, "button", 4);
+        ɵɵlistener("click", function RecoveryComponent_Template_button_click_7_listener() {
+          return ctx.toggle();
+        });
+        ɵɵtext(8);
+        ɵɵelementStart(9, "span", 5);
+        ɵɵtext(10);
+        ɵɵelementEnd()()();
+        ɵɵelementStart(11, "div", 6);
+        ɵɵconditionalCreate(12, RecoveryComponent_Conditional_12_Template, 3, 2);
+        ɵɵelementEnd()();
+        ɵɵelementStart(13, "prime-confirm-dialog", 7);
+        ɵɵlistener("confirmed", function RecoveryComponent_Template_prime_confirm_dialog_confirmed_13_listener() {
+          return ctx.confirmReveal();
+        })("cancelled", function RecoveryComponent_Template_prime_confirm_dialog_cancelled_13_listener() {
+          return ctx.confirming = false;
+        });
+        ɵɵtext(14, " Aseg\xFArate de que nadie m\xE1s pueda ver tu pantalla: son credenciales de acceso. ");
+        ɵɵconditionalCreate(15, RecoveryComponent_Conditional_15_Template, 1, 0);
+        ɵɵelementEnd();
+      }
+      if (rf & 2) {
+        ɵɵadvance(7);
+        ɵɵattribute("aria-expanded", ctx.open);
+        ɵɵadvance();
+        ɵɵtextInterpolate1(" ", ctx.open ? "Ocultar c\xF3digos" : "Mostrar c\xF3digos", " ");
+        ɵɵadvance(2);
+        ɵɵtextInterpolate(ctx.open ? "\u25B4" : "\u25BE");
+        ɵɵadvance(2);
+        ɵɵconditional(ctx.open ? 12 : -1);
+        ɵɵadvance();
+        ɵɵproperty("open", ctx.confirming);
+        ɵɵadvance(2);
+        ɵɵconditional(!ctx.codes.length ? 15 : -1);
+      }
+    }, dependencies: [HlmButton, ConfirmDialogComponent], encapsulation: 2 });
+  }
 }
 
 function PrimeApp_Conditional_0_Template(rf, ctx) {
@@ -28952,7 +29134,7 @@ function PrimeApp_Conditional_1_Conditional_88_Template(rf, ctx) {
   }
   if (rf & 2) {
     const ctx_r1 = ɵɵnextContext(2);
-    ɵɵproperty("finding", ctx_r1.selected)("history", ctx_r1.history)("user", ctx_r1.user)("busy", ctx_r1.busy);
+    ɵɵproperty("finding", ctx_r1.selected)("history", ctx_r1.history)("user", ctx_r1.user)("busy", ctx_r1.busy)("uploading", ctx_r1.uploadingEvidence);
   }
 }
 function PrimeApp_Conditional_1_Template(rf, ctx) {
@@ -29088,7 +29270,7 @@ function PrimeApp_Conditional_1_Template(rf, ctx) {
     ɵɵelementStart(86, "p", 43);
     ɵɵtext(87, " PRIME \xB7 Investigaci\xF3n aplicada \xB7 Defensa prevista para el 5 de diciembre de 2026 ");
     ɵɵelementEnd()()();
-    ɵɵconditionalCreate(88, PrimeApp_Conditional_1_Conditional_88_Template, 1, 4, "prime-finding-detail", 44);
+    ɵɵconditionalCreate(88, PrimeApp_Conditional_1_Conditional_88_Template, 1, 5, "prime-finding-detail", 44);
     ɵɵelementStart(89, "prime-confirm-dialog", 45);
     ɵɵlistener("confirmed", function PrimeApp_Conditional_1_Template_prime_confirm_dialog_confirmed_89_listener() {
       ɵɵrestoreView(_r3);
@@ -29186,6 +29368,7 @@ class PrimeApp {
     this.user = null;
     this.mfa = null;
     this.recovery = [];
+    this.uploadingEvidence = false;
     this.error = "";
     this.notice = "";
     this.busy = false;
@@ -29312,18 +29495,20 @@ class PrimeApp {
       await this.load();
     });
   }
-  async attach(event) {
-    const input = event.target;
-    const file = input.files?.[0];
+  async attach(file) {
     const id = this.selected?.id;
-    if (!file || id === void 0)
+    if (id === void 0)
       return;
-    await this.task(async () => {
-      await this.api.attach(id, file);
-      await this.loadHistory(id);
-      this.notice = "Evidencia almacenada con huella SHA256.";
-    });
-    input.value = "";
+    this.uploadingEvidence = true;
+    try {
+      await this.task(async () => {
+        await this.api.attach(id, file);
+        await this.loadHistory(id);
+        this.notice = `Evidencia \xAB${file.name}\xBB almacenada con huella SHA256.`;
+      });
+    } finally {
+      this.uploadingEvidence = false;
+    }
   }
   async review(note) {
     const id = this.selected?.id;
@@ -29424,7 +29609,7 @@ class PrimeApp {
       if (rf & 2) {
         ɵɵclassProp("rail", ctx.collapsed || ctx.narrow);
       }
-    }, decls: 2, vars: 1, consts: [[3, "mfa", "error", "busy"], [3, "loginSubmitted", "codeSubmitted", "mfa", "error", "busy"], [1, "sidebar"], [1, "brand-row"], [1, "brand"], ["type", "button", 1, "rail-toggle", 3, "click", "title"], ["viewBox", "0 0 24 24", "width", "16", "height", "16", "fill", "none", "stroke", "currentColor", "stroke-width", "2.2", "stroke-linecap", "round", "stroke-linejoin", "round", "aria-hidden", "true"], ["d", "m13 17 5-5-5-5M6 17l5-5-5-5"], ["d", "m11 17-5-5 5-5M18 17l-5-5 5-5"], [1, "workspace"], [1, "ws-kicker"], [1, "nav-label"], [1, "nav"], ["aria-label", "Hallazgos", 3, "click"], ["aria-hidden", "true", 1, "nav-ico"], ["aria-label", "Historial", 3, "click"], ["aria-label", "Actividad", 3, "active"], ["href", "/ejemplo25.csv", "download", ""], [1, "sidebar-bottom"], [1, "env-chip"], [1, "online"], [1, "user-menu"], ["role", "menu", 1, "user-menu-list"], ["aria-haspopup", "menu", 1, "avatar-row", 3, "click"], ["aria-hidden", "true", 1, "chevron"], ["type", "button", "aria-label", "Cerrar sesi\xF3n", "title", "Cerrar sesi\xF3n", 1, "logout", 3, "click", "disabled"], [1, "logout-label"], [1, "main"], [1, "topbar"], [1, "badge"], [1, "content"], [1, "page-heading"], [1, "eyebrow"], [1, "muted"], [1, "actions"], ["role", "alert", 1, "alert", "error"], ["role", "status", 1, "alert", "notice"], ["role", "status", 1, "muted", "pulse"], [3, "dismissed", "recovery"], [3, "findings", "filters", "policy", "busy", "canClear"], [3, "user"], [3, "archives", "detail"], [3, "events"], [1, "page-foot"], [3, "finding", "history", "user", "busy"], ["title", "\xBFLimpiar la cola de tratamiento?", "confirmLabel", "Limpiar cola", 3, "confirmed", "cancelled", "open", "destructive", "busy"], ["title", "\xBFCerrar sesi\xF3n?", "confirmLabel", "Cerrar sesi\xF3n", 3, "confirmed", "cancelled", "open", "busy"], ["aria-label", "Actividad", 3, "click"], ["role", "menuitem", 3, "click"], ["aria-hidden", "true"], ["href", "/api/export", 1, "button", "secondary"], [1, "button", "primary", "upload"], ["type", "file", "accept", ".csv", 3, "change", "disabled"], [3, "filtersChanged", "clearRequested", "findingSelected", "findings", "filters", "policy", "busy", "canClear"], [3, "opened", "back", "archives", "detail"], [3, "closed", "ctiRequested", "treatmentProposed", "evidenceAttached", "reviewSubmitted", "finding", "history", "user", "busy"]], template: function PrimeApp_Template(rf, ctx) {
+    }, decls: 2, vars: 1, consts: [[3, "mfa", "error", "busy"], [3, "loginSubmitted", "codeSubmitted", "mfa", "error", "busy"], [1, "sidebar"], [1, "brand-row"], [1, "brand"], ["type", "button", 1, "rail-toggle", 3, "click", "title"], ["viewBox", "0 0 24 24", "width", "16", "height", "16", "fill", "none", "stroke", "currentColor", "stroke-width", "2.2", "stroke-linecap", "round", "stroke-linejoin", "round", "aria-hidden", "true"], ["d", "m13 17 5-5-5-5M6 17l5-5-5-5"], ["d", "m11 17-5-5 5-5M18 17l-5-5 5-5"], [1, "workspace"], [1, "ws-kicker"], [1, "nav-label"], [1, "nav"], ["aria-label", "Hallazgos", 3, "click"], ["aria-hidden", "true", 1, "nav-ico"], ["aria-label", "Historial", 3, "click"], ["aria-label", "Actividad", 3, "active"], ["href", "/ejemplo25.csv", "download", ""], [1, "sidebar-bottom"], [1, "env-chip"], [1, "online"], [1, "user-menu"], ["role", "menu", 1, "user-menu-list"], ["aria-haspopup", "menu", 1, "avatar-row", 3, "click"], ["aria-hidden", "true", 1, "chevron"], ["type", "button", "aria-label", "Cerrar sesi\xF3n", "title", "Cerrar sesi\xF3n", 1, "logout", 3, "click", "disabled"], [1, "logout-label"], [1, "main"], [1, "topbar"], [1, "badge"], [1, "content"], [1, "page-heading"], [1, "eyebrow"], [1, "muted"], [1, "actions"], ["role", "alert", 1, "alert", "error"], ["role", "status", 1, "alert", "notice"], ["role", "status", 1, "muted", "pulse"], [3, "dismissed", "recovery"], [3, "findings", "filters", "policy", "busy", "canClear"], [3, "user"], [3, "archives", "detail"], [3, "events"], [1, "page-foot"], [3, "finding", "history", "user", "busy", "uploading"], ["title", "\xBFLimpiar la cola de tratamiento?", "confirmLabel", "Limpiar cola", 3, "confirmed", "cancelled", "open", "destructive", "busy"], ["title", "\xBFCerrar sesi\xF3n?", "confirmLabel", "Cerrar sesi\xF3n", 3, "confirmed", "cancelled", "open", "busy"], ["aria-label", "Actividad", 3, "click"], ["role", "menuitem", 3, "click"], ["aria-hidden", "true"], ["href", "/api/export", 1, "button", "secondary"], [1, "button", "primary", "upload"], ["type", "file", "accept", ".csv", 3, "change", "disabled"], [3, "filtersChanged", "clearRequested", "findingSelected", "findings", "filters", "policy", "busy", "canClear"], [3, "opened", "back", "archives", "detail"], [3, "closed", "ctiRequested", "treatmentProposed", "evidenceAttached", "reviewSubmitted", "finding", "history", "user", "busy", "uploading"]], template: function PrimeApp_Template(rf, ctx) {
       if (rf & 1) {
         ɵɵconditionalCreate(0, PrimeApp_Conditional_0_Template, 1, 3, "prime-login", 0)(1, PrimeApp_Conditional_1_Template, 99, 33);
       }

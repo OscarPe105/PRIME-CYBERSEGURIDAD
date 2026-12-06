@@ -137,8 +137,9 @@ tbody tr:last-child td {
   background: #fcf4e7;
 }
 .pill.critical {
-  color: #b86e41;
-  background: #fcefe4;
+  color: #ffffff;
+  background: #c62828;
+  font-weight: 600;
 }
 .status {
   text-transform: capitalize;

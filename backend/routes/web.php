@@ -19,6 +19,7 @@ Route::prefix('api')->group(function () {
 
     Route::middleware(RequireVerifiedRole::class)->group(function () {
         Route::post('auth/logout', [AuthController::class, 'logout']);
+        Route::post('auth/recovery-codes', [AuthController::class, 'recoveryCodes'])->middleware('throttle:3,1,recovery');
         Route::get('findings', [FindingController::class, 'index']);
         Route::get('findings/{id}/history', [FindingController::class, 'history']);
         Route::get('evidence/{id}', [EvidenceController::class, 'download']);

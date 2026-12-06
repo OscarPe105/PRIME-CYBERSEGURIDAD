@@ -111,13 +111,49 @@
   }
   <h3>Evidencias</h3>
   @if (canWrite) {
-    <label class="button secondary upload"
-      >Adjuntar TXT, JSON, PNG o PDF<input
+    <label
+      class="dropzone"
+      [class.dragging]="dragging"
+      [class.uploading]="uploading"
+      [class.disabled]="busy && !uploading"
+      (dragenter)="onDragEnter($event)"
+      (dragover)="onDragOver($event)"
+      (dragleave)="onDragLeave($event)"
+      (drop)="onDrop($event)"
+      [attr.aria-busy]="uploading"
+    >
+      <input
         type="file"
-        accept=".txt,.json,.png,.pdf"
-        (change)="evidenceAttached.emit($event)"
+        class="sr-only"
+        accept=".txt,.json,.png,.pdf,text/plain,application/json,image/png,application/pdf"
+        (change)="onFilePicked($event)"
         [disabled]="busy"
-    /></label>
+      />
+      @if (uploading) {
+        <span class="dropzone-spinner" aria-hidden="true"></span>
+        <strong>Subiendo evidencia…</strong>
+        <small>Guardando el archivo y calculando su huella SHA256</small>
+      } @else {
+        <svg class="dropzone-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M12 16V4m0 0-4.5 4.5M12 4l4.5 4.5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <strong>{{ dragging ? 'Suelta el archivo aquí' : 'Arrastra un archivo o haz clic para elegirlo' }}</strong>
+        <span class="dropzone-types">
+          <span>TXT</span><span>JSON</span><span>PNG</span><span>PDF</span>
+        </span>
+        <small>Un archivo a la vez · máximo 2 MB · se valida su contenido</small>
+      }
+    </label>
+    @if (evidenceError) {
+      <p class="dropzone-error" role="alert">{{ evidenceError }}</p>
+    }
   }
   @for (e of history?.evidence || []; track e.id) {
     <div class="evidence-item">

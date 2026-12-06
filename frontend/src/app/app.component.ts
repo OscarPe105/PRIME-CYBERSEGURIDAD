@@ -56,6 +56,7 @@ export class PrimeApp implements OnInit, OnDestroy {
   user: User | null = null;
   mfa: MfaChallenge | null = null;
   recovery: string[] = [];
+  uploadingEvidence = false;
   error = '';
   notice = '';
   busy = false;
@@ -198,17 +199,19 @@ export class PrimeApp implements OnInit, OnDestroy {
     });
   }
 
-  async attach(event: Event): Promise<void> {
-    const input = event.target as HTMLInputElement;
-    const file = input.files?.[0];
+  async attach(file: File): Promise<void> {
     const id = this.selected?.id;
-    if (!file || id === undefined) return;
-    await this.task(async () => {
-      await this.api.attach(id, file);
-      await this.loadHistory(id);
-      this.notice = 'Evidencia almacenada con huella SHA256.';
-    });
-    input.value = '';
+    if (id === undefined) return;
+    this.uploadingEvidence = true;
+    try {
+      await this.task(async () => {
+        await this.api.attach(id, file);
+        await this.loadHistory(id);
+        this.notice = `Evidencia «${file.name}» almacenada con huella SHA256.`;
+      });
+    } finally {
+      this.uploadingEvidence = false;
+    }
   }
 
   async review(note: string): Promise<void> {

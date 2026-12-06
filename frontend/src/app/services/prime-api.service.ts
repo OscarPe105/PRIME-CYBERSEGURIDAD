@@ -42,6 +42,10 @@ export class PrimeApiService {
     return this.request<{ user: User; recovery_codes: string[] }>('/auth/mfa', 'POST', { code });
   }
 
+  regenerateRecovery() {
+    return this.request<{ recovery_codes: string[] }>('/auth/recovery-codes', 'POST');
+  }
+
   logout() {
     return this.request<void>('/auth/logout', 'POST');
   }

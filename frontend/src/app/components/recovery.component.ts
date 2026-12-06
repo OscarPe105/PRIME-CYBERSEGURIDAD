@@ -7,6 +7,7 @@ import {
   inject,
   type OnDestroy,
 } from '@angular/core';
+import { PrimeApiService } from '../services/prime-api.service';
 import { copyText, downloadText } from '../utils/clipboard';
 import { HlmButton } from '../ui/button';
 import { ConfirmDialogComponent } from '../ui/confirm-dialog.component';
@@ -25,9 +26,18 @@ export class RecoveryComponent implements OnDestroy {
   open = false;
   confirming = false;
   revealed = false;
+  loading = false;
+  /** Códigos generados en esta pantalla cuando los del enrolamiento ya no están en memoria. */
+  generated: string[] = [];
+  private readonly api = inject(PrimeApiService);
   private readonly cdr = inject(ChangeDetectorRef);
   private copyTimer?: ReturnType<typeof setTimeout>;
   private destroyed = false;
+
+  /** Los del enrolamiento si siguen en memoria; si no, los generados aquí. */
+  get codes(): string[] {
+    return this.recovery.length ? this.recovery : this.generated;
+  }
 
   toggle(): void {
     if (this.open) {
@@ -38,15 +48,34 @@ export class RecoveryComponent implements OnDestroy {
     }
   }
 
-  confirmReveal(): void {
+  async confirmReveal(): Promise<void> {
     this.confirming = false;
     this.open = true;
     this.revealed = true;
+    this.notice = '';
+    if (this.codes.length) return;
+    this.loading = true;
+    try {
+      this.generated = (await this.api.regenerateRecovery()).recovery_codes;
+    } catch (error) {
+      this.notice =
+        error instanceof Error ? error.message : 'No se pudieron generar los códigos.';
+    } finally {
+      this.loading = false;
+      if (!this.destroyed) this.cdr.markForCheck();
+    }
+  }
+
+  dismiss(): void {
+    this.generated = [];
+    this.open = false;
+    this.revealed = false;
+    this.dismissed.emit();
   }
 
   async copyRecovery(): Promise<void> {
     try {
-      await copyText(this.recovery.join('\n'));
+      await copyText(this.codes.join('\n'));
       if (this.destroyed) return;
       this.copied = true;
       this.notice = '';
@@ -63,7 +92,7 @@ export class RecoveryComponent implements OnDestroy {
   }
 
   downloadRecovery(): void {
-    const text = this.recovery.map((code, index) => `${index + 1}. ${code}`).join('\n') + '\n';
+    const text = this.codes.map((code, index) => `${index + 1}. ${code}`).join('\n') + '\n';
     downloadText(text, 'prime-codigos-recuperacion.txt');
   }
 
